@@ -1,0 +1,89 @@
+﻿地区代码,推荐顺序（仅已安装项）,应用标识（依次）
+AE,"MBC Shahid → OSN+ → STARZPLAY ستارزبلاي → WATCH IT: Drama,Movies",net.mbc.shahid-iphone com.osn.go com.parsifal.Starz co.panarabmedia.watchit
+AR,"DGO → Movistar TV Argentina → Claro video → ViX: TV, Sports and News",com.directv.dtvlatam com.pdi.enjoy.On-Video com.dla.ClaroVideo com.univision.prendetv
+AT,JOYN Österreichs SuperStreamer → WOW → RTL+ → simpli → ARD Mediathek → ZDF → ServusTV On → CANAL+ App,at.zappn de.sky.skyonline com.rtlinteractive.tvnow at.simplitv.ott de.swr.avp.ard.tablet de.zdf.mediathek.universal com.redbull.ServusTV com.canalplus.canalplus
+AU,Stan. → ABC iview: TV & Movies → 9Now → 7plus → Binge → SBS On Demand → 10 → Kayo Sports,au.com.stan au.net.abc.ABCiView au.com.ninemsn.jump-in com.swm.live au.com.streamotion.ares.prod au.com.sbs.ondemand com.networkten.epg au.com.streamotion.kayo
+BE,"VRT MAX → RTBF Auvio : direct et replay → TF1+ : Streaming, TV en Direct",be.vrt.vrtnu be.rtbf.auvio com.tf1.applitf1
+BG,SWEET.TV: Live TV & Movies,tv.sweet.player.SWEET.TV
+BH,STARZPLAY ستارزبلاي → MBC Shahid → OSN+ → tabii,com.parsifal.Starz net.mbc.shahid-iphone com.osn.go com.trt.tabii.ios
+BO,"Entel Tv Bolivia → ViX: TV, Sports and News",bo.entel.mobile.ipad.myMinerva com.univision.prendetv
+BR,"Globoplay: séries, novelas e + → Claro tv+ → Premiere: Jogos ao vivo",com.globo.hydra br.com.netcombo.now.iphone br.com.sportv.premierefc
+CA,"Crave → CBC Gem: Movies, TV & Live → Bell Fibe TV → ICI TOU.TV → TSN: Live Sports, News, Scores → Sportsnet → illico+ → Helix TV → Rogers Xfinity Stream",ca.bellmedia.cravetv ca.cbc.CBCTV CA.BELL.FIBEREMOTE com.radiocanada.toutv ca.tsn.iphoneapp com.rogers.sportsnet.sportsnet com.videotron.clubillico com.videotron.helixtv com.rogers.ignitetv
+CH,"Play SRF: Streaming TV & Radio → Sky → Swisscom blue TV → JOYN - deine Streaming App → TF1+ : Streaming, TV en Direct → Play RTS : Streaming & replay → ARTE.tv → Sunrise TV",ch.srf.srfplayer com.homedia.sky com.swisscom.tv2 ch.zappn com.tf1.applitf1 ch.rts.rtsplayer tv.arte.plus7 com.libertyglobal.upctv.switzerland
+CL,"DGO → ViX: TV, Sports and News → Zapping → Movistar TV Chile",com.directv.dtvlatam com.univision.prendetv com.eltelon.zapping com.pdi.enjoy.Play
+CN,Infuse → APTV → Plex: Find Movies and TV Shows → VidHub -Video Library & Player → Emby for TV → Swiftfin → iQIYI（愛奇藝）視頻 TV版 → WeTV - 騰訊視頻海外版,com.firecore.infuse com.kimen.aptvpro com.plexapp.plex com.mac.utility.media.hub emby.media.emby-tvos org.jellyfin.swiftfin com.qiyi.tvos.video.tw com.tencent.qqlivei18n
+CO,"Win Play → Canal RCN → Claro video → ViX: TV, Sports and News → DGO → Movistar TV Colombia",com.toolboxott.winplay com.rcntv.rcntv com.dla.ClaroVideo com.univision.prendetv com.directv.dtvlatam com.pdi.enjoy.ColombiaGo
+CR,"ViX: TV, Sports and News → Claro video",com.univision.prendetv com.dla.ClaroVideo
+CY,ERTFLIX,com.ertflix.app
+CZ,Oneplay → prima+ filmy a TV seriály → CANAL+ → iVysílání → MAGENTA TV - CZ → SWEET.TV: Live TV & Movies,cz.voyo cz.iprima.app com.canalplusdistrib.mycanal.prod cz.motion.ivysilani cz.t-mobile.tvgo tv.sweet.player.SWEET.TV
+DE,Joyn | deine Streaming App → RTL+ → ZDF → ARD Mediathek → WOW → MagentaTV: TV & Streaming → waipu.tv - Live TV Streaming,de.prosiebensat1digital.seventv com.rtlinteractive.tvnow de.zdf.mediathek.universal de.swr.avp.ard.tablet de.sky.skyonline de.telekom.magentatv de.exaring.waipu
+DK,"DRTV → TV 2 Play → YouSee Play → Viaplay: Film, TV & Live Sport",dk.dr.tv dk.tv2.play dk.yousee.unifiedapp se.harbourfront.viasatondemand
+DO,"ViX: TV, Sports and News → Claro video",com.univision.prendetv com.dla.ClaroVideo
+DZ,MBC Shahid → OSN+ → tabii → STARZPLAY ستارزبلاي → Weyyak ‫وياك,net.mbc.shahid-iphone com.osn.go com.trt.tabii.ios com.parsifal.Starz com.tvaa.z5weyyak
+EC,"ViX: TV, Sports and News → Claro video → DGO → Zapping",com.univision.prendetv com.dla.ClaroVideo com.directv.dtvlatam com.eltelon.zapping
+EE,"SWEET.TV: Live TV & Movies → Viaplay: Film, TV & Live Sport",tv.sweet.player.SWEET.TV se.harbourfront.viasatondemand
+EG,"MBC Shahid → WATCH IT: Drama,Movies → OSN+ → STARZPLAY ستارزبلاي → tabii",net.mbc.shahid-iphone co.panarabmedia.watchit com.osn.go com.parsifal.Starz com.trt.tabii.ios
+ES,Movistar Plus → RTVE Play → atresplayer・Series y Películas → Filmin,com.prisatv.yomvi es.rtve.HDiPad com.antena3.atresplayer com.filmin.filmin
+FI,"Yle Areena → MTV Katsomo → Ruutu → Viaplay: Film, TV & Live Sport",com.tieto.yle.areena.for.ipad fi.mtvkatsomo.app com.sanomaentertainment.ruutu se.harbourfront.viasatondemand
+FR,"CANAL+ → france.tv: direct et replay TV → TF1+ : Streaming, TV en Direct → M6+ : Streaming & Tv en direct → Molotov - TV en direct, replay → ARTE.tv → Free TV",com.canalplusdistrib.mycanal.prod fr.francetv.apps.pluzz com.tf1.applitf1 fr.m6.m6replay tv.molotov.MolotovAppProd tv.arte.plus7 net.oqee.appleos
+GB,"BBC iPlayer → ITVX → Channel 4 → NOW: TV, Movies, Live Sport → Channel 5 → U: TV Stream, Play & Watch",uk.co.bbc.iplayer com.itv.itvplayer uk.co.channel4.ios.4od com.bskyb.nowtv com.channel5.demand5 UK.CO.UKTV.DAVE
+GH,DStv Stream,com.multichoice.dstvguideipad
+GR,ERTFLIX,com.ertflix.app
+GT,"ViX: TV, Sports and News → Claro video",com.univision.prendetv com.dla.ClaroVideo
+HK,ViuTV → WeTV - 騰訊視頻海外版 → APTV → Infuse → Plex: Find Movies and TV Shows → iQIYI（愛奇藝）視頻 TV版,tv.viu.viutv com.tencent.qqlivei18n com.kimen.aptvpro com.firecore.infuse com.plexapp.plex com.qiyi.tvos.video.tw
+HR,MAXtv,hr.telekom.ios.maxtvp
+HU,SWEET.TV: Live TV & Movies → CANAL+,tv.sweet.player.SWEET.TV com.canalplusdistrib.mycanal.prod
+ID,"Vidio: Sports, Movies, Series → WeTV - 騰訊視頻海外版 → CATCHPLAY+",com.kmk.vidio com.tencent.qqlivei18n com.catchplay.AsiaPlay
+IE,"NOW: TV, Movies, Live Sport → RTÉ Player → Virgin Media Play → TG4+ → Channel 4",com.bskyb.nowtv.intl ie.rte.playermobile ie.tv3.3player com.tg4.tg4player uk.co.channel4.ios.4od
+IL,+12 שידור חי ו-VOD של ערוץ 12 → MBC Shahid,com.keshet.makoVODiphone net.mbc.shahid-iphone
+IN,JioHotstar → Sony LIV → Airtel Xstream Play → aha - 100% Local Entertainment,in.startv.hotstar com.msmpl.sonyliviphone com.airtel.wynkpremiere com.aha.ahaflix
+IS,Spilarinn,Jokula.Spilarinn
+IT,RaiPlay → Mediaset Infinity Italia → TIMVISION,it.rainet.ipad.raitv it.mediaset.video.iphone it.telecomitalia.cubovision
+JO,"MBC Shahid → OSN+ → STARZPLAY ستارزبلاي → WATCH IT: Drama,Movies → tabii → Al Jazeera 360 - الجزيرة 360",net.mbc.shahid-iphone com.osn.go com.parsifal.Starz co.panarabmedia.watchit com.trt.tabii.ios com.aljazeera360
+JP,U-NEXT - 映画やドラマ、アニメなどの動画が見放題 → ABEMA(アベマ) 新しい未来のTV → Hulu / フールー 人気ドラマや映画、アニメなどが見放題 → FOD ドラマやアニメなどテレビの動画が見放題！見逃し配信も → TELASAテラサ ドラマ/アニメなど話題の番組の動画を配信 → NHK WORLD-JAPAN,jp.unext.mediaplayer tv.abema.AbemaTV jp.hulu.atv jp.co.fujitv.fujitvondemandviewer com.kddi.ios.videopassiphone jp.or.nhk.nhkworld.tv
+KE,DStv Stream,com.multichoice.dstvguideipad
+KR,TVING → Wavve (웨이브) → 쿠팡플레이 → 왓챠 - WATCHA → 라프텔,com.tving.iphone001 kr.co.captv.pooqV2 com.coupang.play com.frograms.WATCHAPLAY net.laftel.Laftel
+KW,"MBC Shahid → OSN+ → STARZPLAY ستارزبلاي → WATCH IT: Drama,Movies → tabii",net.mbc.shahid-iphone com.osn.go com.parsifal.Starz co.panarabmedia.watchit com.trt.tabii.ios
+KZ,"Кинопоиск: фильмы, ТВ, спорт → Иви: фильмы и сериалы → КИОН – оригинальный кинотеатр → MEGOGO: LIVE TV, Movies, Sport",ru.kinopoisk ru.ivi ru.mts.tvh net.megogo.app
+LB,"MBC Shahid → WATCH IT: Drama,Movies → OSN+ → tabii → STARZPLAY ستارزبلاي",net.mbc.shahid-iphone co.panarabmedia.watchit com.osn.go com.trt.tabii.ios com.parsifal.Starz
+LK,Sony LIV → YuppTV - Live TV & Movies,com.msmpl.sonyliviphone com.gto.YuppTV.iPhone
+LT,LRT Epika,lt.lrt.epika
+LU,"TF1+ : Streaming, TV en Direct → CANAL+ → RTL+",com.tf1.applitf1 com.canalplusdistrib.mycanal.prod com.rtlinteractive.tvnow
+LV,"MEGOGO: LIVE TV, Movies, Sport → SWEET.TV: Live TV & Movies",net.megogo.app tv.sweet.player.SWEET.TV
+MA,MBC Shahid → OSN+ → STARZPLAY ستارزبلاي → tabii → Noor Play,net.mbc.shahid-iphone com.osn.go com.parsifal.Starz com.trt.tabii.ios com.alnoor.alnoortv
+MT,Melita NexTV,com.melita.tveverywhere
+MX,"ViX: TV, Sports and News → Claro video → izzi go → FOX One MX",com.univision.prendetv com.dla.ClaroVideo tv.mirada.iris.izzigo com.caliente.ios
+MY,"WeTV - 騰訊視頻海外版 → Vidio: Sports, Movies, Series → iQIYI（愛奇藝）視頻 TV版",com.tencent.qqlivei18n com.kmk.vidio com.qiyi.tvos.video.tw
+NG,DStv Stream,com.multichoice.dstvguideipad
+NL,Videoland → NPO Start → NLZIET | Online tv-kijken → CANAL+ App,nl.rtl.videoland.v2 nl.omroep.uitzendinggemist nl.nlziet.nlziet com.canalplus.canalplus
+NO,"NRK TV → TV 2 Play → Viaplay: Film, TV & Live Sport → Telia Play",no.nrk.nrktvapp no.tv2.sumo se.harbourfront.viasatondemand no.get.tv.appletv
+NZ,TVNZ+ → ThreeNow → Neon TV → Sky Sport Now,nz.co.tvnz.ondemand.iphone com.mediaworks.TV3Now tv.accedo.telecomNZ.Lightbox nz.co.skytv.fanpass
+OM,MBC Shahid → OSN+ → STARZPLAY ستارزبلاي → tabii → Dubai+,net.mbc.shahid-iphone com.osn.go com.parsifal.Starz com.trt.tabii.ios com.endavomedia.dmiondemand
+PA,"ViX: TV, Sports and News → TVN Pass",com.univision.prendetv com.tvn-2.appletv
+PE,"Claro video → Movistar TV App Perú → DGO → ViX: TV, Sports and News",com.dla.ClaroVideo com.pdi.enjoy.MovistarTV-Peru com.directv.dtvlatam com.univision.prendetv
+PH,iWantTFC → Vivamax (VMX),com.abscbni.tfctv com.vivamax.vivamaxph
+PK,STARZPLAY ستارزبلاي → Sony LIV,com.parsifal.Starz com.msmpl.sonyliviphone
+PL,"CANAL+ → TVP VOD → Polsat Box Go → SWEET.TV: Live TV & Movies → MEGOGO: LIVE TV, Movies, Sport",com.canalplusdistrib.mycanal.prod pl.tvp.tvpvod pl.cyfrowypolsat.cpgo tv.sweet.player.SWEET.TV net.megogo.app
+PT,RTP Play → NOS TV → Vodafone TV → MEO Go,pt.rtp.rtpplay pt.zononline.iphone com.vodafone.vtv.pt pt.sapo.mobile.iphone.tmn.meomobile
+PY,"ViX: TV, Sports and News → Claro video",com.univision.prendetv com.dla.ClaroVideo
+QA,"STARZPLAY ستارزبلاي → MBC Shahid → OSN+ → Sony LIV → WATCH IT: Drama,Movies",com.parsifal.Starz net.mbc.shahid-iphone com.osn.go com.msmpl.sonyliviphone co.panarabmedia.watchit
+RO,VOYO Romania → SWEET.TV: Live TV & Movies,ro.voyo tv.sweet.player.SWEET.TV
+RS,Arena Cloud,com.gss-media.iptv.arenacloud
+RU,"Иви: фильмы и сериалы → Кинопоиск: фильмы, ТВ, спорт → КИОН – оригинальный кинотеатр",ru.ivi ru.kinopoisk ru.mts.tvh
+SA,"MBC Shahid → OSN+ → STARZPLAY ستارزبلاي → WATCH IT: Drama,Movies → tabii",net.mbc.shahid-iphone com.osn.go com.parsifal.Starz co.panarabmedia.watchit com.trt.tabii.ios
+SE,"SVT Play → TV4 Play → Viaplay: Film, TV & Live Sport → Telia Play SE – Tv & streaming",se.svtplay.mobil se.tv4.tv4play se.harbourfront.viasatondemand com.teliasonera.playplus.telia
+SG,mewatch - Video | Movies | TV → Singtel Cast → WeTV - 騰訊視頻海外版 → JioHotstar,com.mediacorp.toggle com.singtel.play.release com.tencent.qqlivei18n in.startv.hotstar
+SI,VOYO.si,si.popplus.popplus
+SK,JOJ Play → CANAL+ → SWEET.TV: Live TV & Movies,io.tiv.mobile.joj com.canalplusdistrib.mycanal.prod tv.sweet.player.SWEET.TV
+TH,oneD → WeTV - 騰訊視頻海外版 → TrueVisions NOW → AIS PLAY → Monomax → CH3 Plus,com.gmm.one com.tencent.qqlivei18n com.tvs.truevisionsnow com.ais.mimo.AISPlaybox com.monofilm.doonung com.BECi.ThaiTV3
+TN,"MBC Shahid → OSN+ → tabii → STARZPLAY ستارزبلاي → WeTV - 騰訊視頻海外版 → WATCH IT: Drama,Movies",net.mbc.shahid-iphone com.osn.go com.trt.tabii.ios com.parsifal.Starz com.tencent.qqlivei18n co.panarabmedia.watchit
+TR,tabii → Exxen → DAZN: Stream Live Sports,com.trt.tabii.ios com.exxen.ios com.dazn.theApp
+TW,LINE TV - 精彩隨看 → Hami Video → iQIYI（愛奇藝）視頻 TV版 → friDay影音 → MyVideo 影音隨看 → LiTV 線上影視-追劇&新聞直播 → 公視+ 影音平台 → WeTV - 騰訊視頻海外版 → CATCHPLAY+,com.chocolabs.dramacrazy net.hinet.hichannel com.qiyi.tvos.video.tw tw.friday.video.iphone com.taiwanmobile.myVideo1 com.litv.mobile.as.lep com.ptsplus.app com.tencent.qqlivei18n com.catchplay.AsiaPlay
+TZ,DStv Stream,com.multichoice.dstvguideipad
+UA,"MEGOGO: LIVE TV, Movies, Sport → SWEET.TV: Live TV & Movies",net.megogo.app tv.sweet.player.SWEET.TV
+UG,DStv Stream → MTN TV by AfroMobile,com.multichoice.dstvguideipad com.afromobile.afromobile
+US,"Hulu: Stream TV shows & movies → Peacock TV: Stream TV & Movies → YouTube TV → Paramount+ → Tubi: Movies & Live TV → Pluto TV: Watch Free Movies/TV → ESPN: Live Sports & Scores → FOX One: Live News, Sports, TV → DIRECTV: TV & Movie Streaming → CBS",com.hulu.plus com.peacocktv.peacock com.google.ios.youtubeunplugged com.cbsvideo.app com.adrise.tubitv tv.pluto.ios com.espn.ScoreCenter com.fox.foxone com.att.tv com.cbsbrand.video
+UY,"DGO → ViX: TV, Sports and News → Claro video",com.directv.dtvlatam com.univision.prendetv com.dla.ClaroVideo
+VE,"Simpletv+ → VenevisionPlay → Televen MAX → ViX: TV, Sports and News",app.simpleplus.ve com.cisneros.venevision.app com.mediablocks.televen com.univision.prendetv
+VN,"VTVgo Truyền hình số Quốc gia → TV360: Phim, Thể Thao, Show → FPT Play: Phim, Anime, Bóng Đá → VieON - Dramas,Show,TV → MyTV: Bóng Đá, Xem Phim, Tivi",vn.vtv.VTVGo com.viettel.TV360 ftel.rad.fptplay vn.dzones.viehub com.vnpt.media.mobileb2c
+ZA,DStv Stream → SABC+,com.multichoice.dstvguideipad tv.sabcplus.vod

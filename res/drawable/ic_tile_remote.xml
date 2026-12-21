@@ -1,0 +1,15 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="24" android:viewportHeight="24">
+    <!-- Transparent controls let System UI tint the whole silhouette. -->
+    <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd"
+        android:pathData="
+            M9.9,1 H14.1 Q16.35,1 16.35,3.25 V20.75 Q16.35,23 14.1,23
+            H9.9 Q7.65,23 7.65,20.75 V3.25 Q7.65,1 9.9,1 Z
+            M12,3.1 a3.15,3.15 0,1 1,0,6.3 a3.15,3.15 0,1 1,0,-6.3 Z
+            M10.45,10.35 a1.12,1.12 0,1 1,0,2.24 a1.12,1.12 0,1 1,0,-2.24 Z
+            M13.55,10.35 a1.12,1.12 0,1 1,0,2.24 a1.12,1.12 0,1 1,0,-2.24 Z
+            M10.45,13.45 a1.12,1.12 0,1 1,0,2.24 a1.12,1.12 0,1 1,0,-2.24 Z
+            M10.45,16.55 a1.12,1.12 0,1 1,0,2.24 a1.12,1.12 0,1 1,0,-2.24 Z
+            M12.43,14.57 a1.12,1.12 0,0 1,2.24,0 V17.67 a1.12,1.12 0,0 1,-2.24,0 Z"/>
+</vector>

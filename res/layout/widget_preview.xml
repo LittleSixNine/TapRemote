@@ -1,0 +1,11 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@drawable/widget_surface" android:paddingHorizontal="14dp" android:gravity="center_vertical">
+<LinearLayout android:layout_width="match_parent" android:layout_height="60dp" android:gravity="center_vertical">
+<ImageView android:layout_width="50dp" android:layout_height="50dp" android:src="@drawable/ic_tile_remote"/>
+<LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginHorizontal="12dp">
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/playing" android:singleLine="true" android:ellipsize="end" android:textSize="17sp" android:textStyle="bold" android:textColor="#FFFFFF"/>
+<ProgressBar style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="4dp" android:layout_marginTop="8dp" android:progressDrawable="@drawable/widget_progress" android:progress="60"/>
+</LinearLayout>
+<ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/widget_signal"/>
+</LinearLayout>
+<ImageView android:layout_width="match_parent" android:layout_height="48dp" android:src="@drawable/widget_preview"/>
+</LinearLayout>

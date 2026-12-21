@@ -1,0 +1,6 @@
+NOXCIS infrared-codec-db, Copyright (C) 2026 Noxcis
+https://github.com/NOXCIS/infrared-codec-db/tree/7d5801af6b29e381ec027323864f370cc4d896aa
+AGPL-3.0 per the exporter's notice. The underlying Mi Remote database is proprietary.
+Changed for local TapRemote preview 2026-12-19. Selected volume, mute and power,
+converted signals and deduplicated within brands. See tools/MergeIr.kt.
+This does not establish permission for public redistribution of the original data.

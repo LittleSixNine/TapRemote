@@ -1,0 +1,85 @@
+<p align="center"><img src="../images/tapremote.png" width="100" alt="TapRemote"></p>
+
+<h1 align="center">TapRemote</h1>
+
+<p align="center"><strong>Apple TV mit Android-Smartphone und Wear OS steuern</strong></p>
+
+[简体中文](zh-Hans.md) · [繁體中文](zh-Hant.md) · [English](../../README.md) · [日本語](ja.md) · [한국어](ko.md) · **Deutsch** · [Français](fr.md) · [Español](es.md) · [Italiano](it.md) · [Português](pt.md) · [Русский](ru.md) · [العربية](ar.md) · [ไทย](th.md) · [Tiếng Việt](vi.md) · [Bahasa Indonesia](id.md)
+
+## Fernbedienung
+
+<p align="center"><img src="../images/de/controller.png" width="600" alt="Links das Touchpad, rechts der Steuerring"></p>
+
+<p align="center"><sub>Links das Touchpad, rechts der Steuerring</sub></p>
+
+Zum Blättern wischen und zum Auswählen tippen. Alternativ mit dem Ring navigieren und in der Mitte bestätigen. Oben rechts wechseln Sie den Modus. TapRemote merkt sich die Auswahl.
+
+Die Sprungweiten für Vor- und Rücklauf unter dem Touchpad sind einstellbar. Meldet der Fernseher Position und Dauer, erscheint oben eine Zeitleiste. Ziehen zeigt die Zielzeit, Loslassen springt dorthin. Maßgeblich ist die Rückmeldung des Players.
+
+## Bildschirmfotos
+
+<p align="center"><img src="../images/de/app-order.png" width="30%" alt="Apps sortieren und ausblenden">
+<img src="../images/de/ir-editor.png" width="30%" alt="Eigene Infrarottasten">
+<img src="../images/watch.png" width="30%" alt="Wear OS-Fernbedienung"></p>
+
+<p align="center"><sub>Apps sortieren und ausblenden · Eigene Infrarottasten · Wear OS-Fernbedienung</sub></p>
+
+- **Apps** Von unten nach oben wischen und ein Symbol antippen. [Manuell oder nach Nutzung sortieren](../AppSorting.md). Ausgeblendete Apps bleiben in beiden Ansichten verborgen.
+- **Texteingabe** Mit der Smartphone-Tastatur auf dem Apple TV Titel suchen und Text eingeben.
+- **Schnellzugriff** Wiedergabe über Sperrbildschirm oder Benachrichtigungen steuern und die Fernbedienung über die Schnelleinstellungen öffnen.
+- **Infrarot** Wenn Apple TV die Lautstärke nicht regeln kann, steuert ein Smartphone mit IR-Sender Fernseher oder Lautsprecher direkt. [Eigene IR-Codes importieren](../Infrared.md).
+- **Fernseher wechseln** Oben auf den Namen tippen. Reihenfolge, ausgeblendete Apps und IR-Zuordnung werden je Apple TV gespeichert.
+- **Uhr** Die Wear OS-Uhr lässt sich eigenständig koppeln und als Fernbedienung nutzen. Die Krone regelt die Lautstärke.
+
+## Startbildschirm-Widgets
+
+<p align="center"><img src="../images/de/widgets.gif" width="380" alt="Animierte Vorschau · 4×2, 4×3, 4×1"></p>
+
+<details>
+<summary>Häufige Fragen</summary>
+
+**Wird beim Zurückkehren neu verbunden?** Bestehende Verbindungen bleiben erhalten. Beim Neuverbinden sind die Tasten kurz gesperrt. Nach einer Sekunde erscheint ein Ladekreis neben dem Gerätenamen, nach fünf Sekunden ein Hinweis zum Aufwecken. Bei Fehlern zum erneuten Versuch darauf tippen.
+
+**Fernseher nicht gefunden oder nach Routerwechsel nicht erreichbar?** Apple TV aufwecken, Gastnetz, Geräteisolierung und VPN prüfen und in der Geräteliste erneut suchen. Bei ungültiger Kopplung den Namen gedrückt halten, Gerät entfernen und neu koppeln.
+
+**Navigation funktioniert, Lautstärke nicht?** Auf Apple TV unter Einstellungen → Fernbedienungen und Geräte → Lautstärkeregelung nachsehen. Auf IR-Smartphones unter Einstellungen → Lautstärke → Lautstärke über Handy-IR die Marke wählen, testen und zuordnen. Der rote Punkt über den Tasten zeigt das Senden an.
+
+**Wie ändere ich die Reihenfolge?** Unter TV-Apps → App-Reihenfolge zwischen Standard und Nutzungshäufigkeit wählen. Die Standardreihenfolge lässt sich durch Ziehen ändern. Ausblenden gilt für beide.
+
+**Wie wechsle ich die Sprache?** Beide Geräte folgen zunächst der Systemsprache. Auf dem Smartphone unter Einstellungen → Sprache wechseln, auf der Uhr in der TV-Auswahl oder im Fernbedienungsmenü.
+
+Chinesisch (vereinfacht und traditionell), Englisch, Japanisch, Koreanisch, Deutsch, Französisch, Spanisch, Italienisch, Portugiesisch, Russisch, Arabisch, Thai, Vietnamesisch und Indonesisch. Bei anderen Systemsprachen wird Englisch verwendet.
+
+</details>
+
+## Netzwerk und Datenschutz
+
+TapRemote verbindet sich ohne Konto über das lokale Netzwerk. Kopplungsdaten werden lokal verschlüsselt gespeichert. App-Startzahlen und IR-Einstellungen bleiben ebenfalls auf dem Gerät.
+
+Store-Symbole ist auf dem Smartphone standardmäßig aktiv. Beim Abruf gehen App-IDs und Store-Region an Apple. Unter Einstellungen → TV-Apps lässt sich dies deaktivieren. Integrierte Symbole bleiben verfügbar. [Datenschutz](../../PRIVACY.md)
+
+## Lokal bauen
+
+**Voraussetzungen** · Bash, JDK 21, Android SDK Platform 35, Build Tools 35.0.0, Python 3, curl, tar, shasum
+
+`JAVA_HOME`, `ANDROID_HOME` setzen und im Projektstamm ausführen.
+
+```bash
+bash prepare.sh
+bash build.sh
+```
+
+Das erste Skript lädt Abhängigkeiten gemäß [dependencies.lock](../../dependencies.lock) und prüft sie. Das zweite führt Controller- und lokale Loopback-Tests aus und erstellt zwei standardmäßig mit dem Debug-Schlüssel signierte APKs. Beide verwenden `com.tapremote.android`. Mit anderer Signatur ist kein Update der offiziellen Version möglich. Für eigene Signaturen `TAPREMOTE_SIGNER` auf den absoluten Pfad des Signaturprogramms setzen. Es erhält den Pfad zur ausgerichteten APK und danach den Ausgabepfad.
+
+| Gerät | Ausgabe |
+| --- | --- |
+| Android-Smartphone (Android 8.0+) | `build/TapRemote.apk` |
+| Wear OS (API 28+) | `build/TapRemote-Wear.apk` |
+
+Für Tests ohne App-Bilder nacheinander `bash prepare.sh --test` → `bash build.sh test` ausführen. `REMOTE_CACHE` überschreibt das Cache-Verzeichnis `.cache`. Bei abweichender SDK-Struktur `ANDROID_JAR`, `BUILD_TOOLS` setzen.
+
+## Projekt und Lizenz
+
+TapRemote ist ein unabhängiger Drittanbieter-Client ohne Verbindung zu Apple. Der Code steht unter [GNU GPL v3](../../LICENSE) (`GPL-3.0-only`). Lizenzen und Nutzungsbedingungen für fremden Code und Medien stehen in den [Drittanbieterhinweisen](../../THIRD_PARTY.md).
+
+[Datenschutz](../../PRIVACY.md) · [Mitwirken](../../.github/CONTRIBUTING.md) · [Sicherheitsproblem melden](../../.github/SECURITY.md)

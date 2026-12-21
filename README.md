@@ -1,0 +1,85 @@
+<p align="center"><img src="docs/images/tapremote.png" width="100" alt="TapRemote"></p>
+
+<h1 align="center">TapRemote</h1>
+
+<p align="center"><strong>Control Apple TV from your Android phone or Wear OS watch</strong></p>
+
+[简体中文](docs/readme/zh-Hans.md) · [繁體中文](docs/readme/zh-Hant.md) · **English** · [日本語](docs/readme/ja.md) · [한국어](docs/readme/ko.md) · [Deutsch](docs/readme/de.md) · [Français](docs/readme/fr.md) · [Español](docs/readme/es.md) · [Italiano](docs/readme/it.md) · [Português](docs/readme/pt.md) · [Русский](docs/readme/ru.md) · [العربية](docs/readme/ar.md) · [ไทย](docs/readme/th.md) · [Tiếng Việt](docs/readme/vi.md) · [Bahasa Indonesia](docs/readme/id.md)
+
+## Remote
+
+<p align="center"><img src="docs/images/en/controller.png" width="600" alt="Touchpad on the left, directional ring on the right"></p>
+
+<p align="center"><sub>Touchpad on the left, directional ring on the right</sub></p>
+
+Swipe to browse and tap to select, or use the ring to navigate and press the center to confirm. Switch modes in the top right. TapRemote remembers your choice.
+
+Customize the skip intervals below the touchpad. When the TV reports position and duration, drag the timeline above the controls to preview a time and release to seek. The player reports the actual position.
+
+## Screenshots
+
+<p align="center"><img src="docs/images/en/app-order.png" width="30%" alt="Sort and hide apps">
+<img src="docs/images/en/ir-editor.png" width="30%" alt="Custom infrared buttons">
+<img src="docs/images/watch.png" width="30%" alt="Wear OS remote"></p>
+
+<p align="center"><sub>Sort and hide apps · Custom infrared buttons · Wear OS remote</sub></p>
+
+- **Apps** Swipe up from the bottom of the pad and tap an icon to launch an app. [Arrange apps manually or by usage](docs/AppSorting.md). Hidden apps stay hidden in both modes.
+- **Text input** Type or search for titles on Apple TV with your phone keyboard.
+- **Shortcuts** Control playback from the lock screen or notifications. Open the remote from Quick Settings.
+- **Infrared volume** If Apple TV cannot change the volume, use a phone with an IR emitter to control your TV or speakers directly. [Import custom IR codes](docs/Infrared.md).
+- **Switch TVs** Tap the name at the top. Each Apple TV keeps its own app order, hidden apps and IR binding.
+- **Watch** Pair and control Apple TV independently on Wear OS. Turn the crown to adjust volume.
+
+## Home screen widgets
+
+<p align="center"><img src="docs/images/en/widgets.gif" width="380" alt="Animated preview · 4×2, 4×3, 4×1"></p>
+
+<details>
+<summary>FAQ</summary>
+
+**Does the remote reconnect when I return?** It reuses a working connection. Buttons pause during reconnection. A spinner appears beside the TV name after one second and a wake prompt after five. Tap to retry if it fails.
+
+**Can't find your TV or connect after changing routers?** Wake Apple TV and check guest Wi-Fi, client isolation and VPN settings. Scan again in the device list. If pairing has expired, hold the device name, forget it and pair again.
+
+**Navigation works but volume doesn't?** On Apple TV, check Settings → Remotes and Devices → Volume Control. On an IR phone, open Settings → Volume → Use phone IR for volume, select a brand, test and bind it. The red light above the volume buttons indicates transmission.
+
+**How do I reorder apps?** Under TV apps → App order choose default or usage order. Drag to edit the default order. Hiding applies to both.
+
+**How do I change languages?** Both devices follow the system by default. Use Settings → Language on the phone, or the TV picker or remote menu on the watch.
+
+Simplified Chinese, Traditional Chinese, English, Japanese, Korean, German, French, Spanish, Italian, Portuguese, Russian, Arabic, Thai, Vietnamese and Indonesian. Other system languages fall back to English.
+
+</details>
+
+## Network and privacy
+
+No account is required. TapRemote connects over your local network. Pairing credentials are encrypted on this device. Launch counts and IR settings also stay local.
+
+Store icons is on by default on phones. Requests send app IDs and the store region to Apple. Turn it off under Settings → TV apps to keep using only built-in icons. [Privacy](PRIVACY.md)
+
+## Build locally
+
+**Requirements** · Bash, JDK 21, Android SDK Platform 35, Build Tools 35.0.0, Python 3, curl, tar, shasum
+
+Set `JAVA_HOME`, `ANDROID_HOME` and run these commands from the project root.
+
+```bash
+bash prepare.sh
+bash build.sh
+```
+
+The first script downloads and verifies dependencies against [dependencies.lock](dependencies.lock). The second runs controller and local loopback tests and builds two debug-signed APKs. Both use `com.tapremote.android`. A different signature prevents installation over the official build. For custom signing, set `TAPREMOTE_SIGNER` to the absolute path of an executable that takes the aligned APK path followed by the signed output path.
+
+| Device | Output |
+| --- | --- |
+| Android phone (Android 8.0+) | `build/TapRemote.apk` |
+| Wear OS (API 28+) | `build/TapRemote-Wear.apk` |
+
+For tests without app images, run `bash prepare.sh --test` → `bash build.sh test`. Override the default `.cache` with `REMOTE_CACHE`. For other SDK layouts, set `ANDROID_JAR`, `BUILD_TOOLS`.
+
+## Project and license
+
+TapRemote is an independent third-party client with no affiliation to Apple. The code is licensed under [GNU GPL v3](LICENSE) (`GPL-3.0-only`). See [third-party notices](THIRD_PARTY.md) for licenses and usage terms for external code and assets.
+
+[Privacy](PRIVACY.md) · [Contribute](.github/CONTRIBUTING.md) · [Report a security issue](.github/SECURITY.md)
