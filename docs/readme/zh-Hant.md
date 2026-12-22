@@ -4,6 +4,12 @@
 
 <p align="center"><strong>用 Android 手機和 Wear OS 手錶遙控 Apple TV</strong></p>
 
+<p align="center" dir="ltr">
+  <a href="https://github.com/LittleSixNine/TapRemote/releases/latest/download/TapRemote.apk"><img src="../images/download/zh-Hant-phone.png" width="204" alt="下載手機版 · Android APK"></a>
+  &nbsp;
+  <a href="https://github.com/LittleSixNine/TapRemote/releases/latest/download/TapRemote-Wear.apk"><img src="../images/download/zh-Hant-watch.png" width="204" alt="下載手錶版 · Wear OS APK"></a>
+</p>
+
 [简体中文](zh-Hans.md) · **繁體中文** · [English](../../README.md) · [日本語](ja.md) · [한국어](ko.md) · [Deutsch](de.md) · [Français](fr.md) · [Español](es.md) · [Italiano](it.md) · [Português](pt.md) · [Русский](ru.md) · [العربية](ar.md) · [ไทย](th.md) · [Tiếng Việt](vi.md) · [Bahasa Indonesia](id.md)
 
 ## 遙控器主畫面

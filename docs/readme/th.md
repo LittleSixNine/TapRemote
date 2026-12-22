@@ -4,6 +4,12 @@
 
 <p align="center"><strong>ควบคุม Apple TV ด้วยโทรศัพท์ Android หรือนาฬิกา Wear OS</strong></p>
 
+<p align="center" dir="ltr">
+  <a href="https://github.com/LittleSixNine/TapRemote/releases/latest/download/TapRemote.apk"><img src="../images/download/th-phone.png" width="204" alt="ดาวน์โหลดลงมือถือ · Android APK"></a>
+  &nbsp;
+  <a href="https://github.com/LittleSixNine/TapRemote/releases/latest/download/TapRemote-Wear.apk"><img src="../images/download/th-watch.png" width="204" alt="ดาวน์โหลดลงนาฬิกา · Wear OS APK"></a>
+</p>
+
 [简体中文](zh-Hans.md) · [繁體中文](zh-Hant.md) · [English](../../README.md) · [日本語](ja.md) · [한국어](ko.md) · [Deutsch](de.md) · [Français](fr.md) · [Español](es.md) · [Italiano](it.md) · [Português](pt.md) · [Русский](ru.md) · [العربية](ar.md) · **ไทย** · [Tiếng Việt](vi.md) · [Bahasa Indonesia](id.md)
 
 ## หน้าหลักของรีโมต

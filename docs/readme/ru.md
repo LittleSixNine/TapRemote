@@ -4,6 +4,12 @@
 
 <p align="center"><strong>Управляйте Apple TV со смартфона Android или часов Wear OS</strong></p>
 
+<p align="center" dir="ltr">
+  <a href="https://github.com/LittleSixNine/TapRemote/releases/latest/download/TapRemote.apk"><img src="../images/download/ru-phone.png" width="204" alt="Для телефона · Android APK"></a>
+  &nbsp;
+  <a href="https://github.com/LittleSixNine/TapRemote/releases/latest/download/TapRemote-Wear.apk"><img src="../images/download/ru-watch.png" width="204" alt="Для часов · Wear OS APK"></a>
+</p>
+
 [简体中文](zh-Hans.md) · [繁體中文](zh-Hant.md) · [English](../../README.md) · [日本語](ja.md) · [한국어](ko.md) · [Deutsch](de.md) · [Français](fr.md) · [Español](es.md) · [Italiano](it.md) · [Português](pt.md) · **Русский** · [العربية](ar.md) · [ไทย](th.md) · [Tiếng Việt](vi.md) · [Bahasa Indonesia](id.md)
 
 ## Пульт

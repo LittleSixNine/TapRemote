@@ -4,6 +4,12 @@
 
 <p align="center"><strong>Android スマートフォンと Wear OS ウォッチで Apple TV を操作</strong></p>
 
+<p align="center" dir="ltr">
+  <a href="https://github.com/LittleSixNine/TapRemote/releases/latest/download/TapRemote.apk"><img src="../images/download/ja-phone.png" width="204" alt="スマホ版を入手 · Android APK"></a>
+  &nbsp;
+  <a href="https://github.com/LittleSixNine/TapRemote/releases/latest/download/TapRemote-Wear.apk"><img src="../images/download/ja-watch.png" width="204" alt="腕時計版を入手 · Wear OS APK"></a>
+</p>
+
 [简体中文](zh-Hans.md) · [繁體中文](zh-Hant.md) · [English](../../README.md) · **日本語** · [한국어](ko.md) · [Deutsch](de.md) · [Français](fr.md) · [Español](es.md) · [Italiano](it.md) · [Português](pt.md) · [Русский](ru.md) · [العربية](ar.md) · [ไทย](th.md) · [Tiếng Việt](vi.md) · [Bahasa Indonesia](id.md)
 
 ## リモコンのメイン画面

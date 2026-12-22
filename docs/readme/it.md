@@ -4,6 +4,12 @@
 
 <p align="center"><strong>Controlla Apple TV con uno smartphone Android o un orologio Wear OS</strong></p>
 
+<p align="center" dir="ltr">
+  <a href="https://github.com/LittleSixNine/TapRemote/releases/latest/download/TapRemote.apk"><img src="../images/download/it-phone.png" width="204" alt="Per smartphone · Android APK"></a>
+  &nbsp;
+  <a href="https://github.com/LittleSixNine/TapRemote/releases/latest/download/TapRemote-Wear.apk"><img src="../images/download/it-watch.png" width="204" alt="Per orologio · Wear OS APK"></a>
+</p>
+
 [简体中文](zh-Hans.md) · [繁體中文](zh-Hant.md) · [English](../../README.md) · [日本語](ja.md) · [한국어](ko.md) · [Deutsch](de.md) · [Français](fr.md) · [Español](es.md) · **Italiano** · [Português](pt.md) · [Русский](ru.md) · [العربية](ar.md) · [ไทย](th.md) · [Tiếng Việt](vi.md) · [Bahasa Indonesia](id.md)
 
 ## Telecomando

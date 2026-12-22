@@ -4,6 +4,12 @@
 <h1 align="center">TapRemote</h1>
 <p align="center"><strong>用 Android 手机和 Wear OS 手表遥控 Apple TV</strong></p>
 
+<p align="center" dir="ltr">
+  <a href="https://github.com/LittleSixNine/TapRemote/releases/latest/download/TapRemote.apk"><img src="../images/download/zh-Hans-phone.png" width="204" alt="下载手机端 · Android APK"></a>
+  &nbsp;
+  <a href="https://github.com/LittleSixNine/TapRemote/releases/latest/download/TapRemote-Wear.apk"><img src="../images/download/zh-Hans-watch.png" width="204" alt="下载手表端 · Wear OS APK"></a>
+</p>
+
 **简体中文** · [繁體中文](zh-Hant.md) · [English](../../README.md) · [日本語](ja.md) · [한국어](ko.md) · [Deutsch](de.md) · [Français](fr.md) · [Español](es.md) · [Italiano](it.md) · [Português](pt.md) · [Русский](ru.md) · [العربية](ar.md) · [ไทย](th.md) · [Tiếng Việt](vi.md) · [Bahasa Indonesia](id.md)
 
 ## 控制器主界面

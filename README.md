@@ -4,6 +4,12 @@
 
 <p align="center"><strong>Control Apple TV from your Android phone or Wear OS watch</strong></p>
 
+<p align="center" dir="ltr">
+  <a href="https://github.com/LittleSixNine/TapRemote/releases/latest/download/TapRemote.apk"><img src="docs/images/download/en-phone.png" width="204" alt="Download for phone · Android APK"></a>
+  &nbsp;
+  <a href="https://github.com/LittleSixNine/TapRemote/releases/latest/download/TapRemote-Wear.apk"><img src="docs/images/download/en-watch.png" width="204" alt="Download for watch · Wear OS APK"></a>
+</p>
+
 [简体中文](docs/readme/zh-Hans.md) · [繁體中文](docs/readme/zh-Hant.md) · **English** · [日本語](docs/readme/ja.md) · [한국어](docs/readme/ko.md) · [Deutsch](docs/readme/de.md) · [Français](docs/readme/fr.md) · [Español](docs/readme/es.md) · [Italiano](docs/readme/it.md) · [Português](docs/readme/pt.md) · [Русский](docs/readme/ru.md) · [العربية](docs/readme/ar.md) · [ไทย](docs/readme/th.md) · [Tiếng Việt](docs/readme/vi.md) · [Bahasa Indonesia](docs/readme/id.md)
 
 ## Remote
