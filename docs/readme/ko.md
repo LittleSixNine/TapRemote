@@ -12,6 +12,20 @@
 
 [简体中文](zh-Hans.md) · [繁體中文](zh-Hant.md) · [English](../../README.md) · [日本語](ja.md) · **한국어** · [Deutsch](de.md) · [Français](fr.md) · [Español](es.md) · [Italiano](it.md) · [Português](pt.md) · [Русский](ru.md) · [العربية](ar.md) · [ไทย](th.md) · [Tiếng Việt](vi.md) · [Bahasa Indonesia](id.md)
 
+## 휴대폰에서 재생 제어
+
+<p align="center">
+  <a href="../images/ko/playback-details.png"><img src="../images/ko/playback-details.png" width="32%" alt="재생 세부 정보"></a>
+  <a href="../images/ko/ring-seek.gif"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../images/ko/ring-seek.png"><img src="../images/ko/ring-seek.gif" width="32%" alt="링으로 재생 위치 조절"></picture></a>
+  <a href="../images/ko/sleep-timer.png"><img src="../images/ko/sleep-timer.png" width="32%" alt="취침 타이머"></a>
+</p>
+
+<p align="center"><sub>화면은 가상 프로그램으로 시연한 예입니다. AirPlay로 페어링하면 재생 세부 정보를 볼 수 있습니다. 표지 표시와 탐색 지원은 플레이어에 따라 다릅니다.</sub></p>
+
+- **재생 세부 정보** 표지나 제목을 누르면 진행 상황을 확인하고 시간을 입력하거나 이번 재생에 사용할 북마크를 추가할 수 있습니다.
+- **링으로 재생 위치 조절** 바깥쪽 링을 시계 방향으로 돌리고 손을 떼면 17:12에서 17:30으로 이동합니다. 반시계 방향으로 돌리면 되감습니다.
+- **취침 타이머** 위로 쓸어 올려 타이머를 엽니다. 예시처럼 30분 후에 Apple TV를 잠자기 상태로 전환하거나 재생만 일시 정지할 수 있습니다.
+
 ## 리모컨 기본 화면
 
 <p align="center"><img src="../images/ko/controller.png" width="600" alt="왼쪽은 터치패드, 오른쪽은 원형 방향키"></p>
@@ -20,6 +34,9 @@
 
 터치패드를 쓸어 콘텐츠를 찾고 탭해 선택하세요. 원형 방향키로 이동하고 가운데를 눌러도 됩니다. 오른쪽 위에서 모드를 바꾸면 다음에도 같은 모드로 열립니다.
 
+<details>
+<summary>AirPlay 페어링, 제스처, 타이머 권한 및 맞춤 설정</summary>
+
 휴대폰에서 시간 막대를 조절할 수 있을 때 원형 방향키의 바깥쪽을 따라 움직이면 재생 위치를 미리 볼 수 있습니다. 시계 방향은 앞으로, 반시계 방향은 뒤로 기본 설정은 한 바퀴에 60초씩 이동합니다. 손을 떼면 적용되고 가운데로 밀면 취소됩니다.
 
 위로 밀고 단축키를 길게 눌러 최대 3개를 정렬하세요. 취침 타이머로 Apple TV를 잠자기 또는 일시 정지할 수 있습니다. 같은 네트워크에 연결하고 정확한 알람과 알림을 허용하면 알림에서 연장하거나 취소할 수 있습니다. 설정에서 화면, 버튼 배치와 크기, 다이얼 감도와 버튼 및 눈금 진동을 조절하세요.
@@ -27,6 +44,8 @@
 터치패드 아래의 뒤로 및 앞으로 건너뛰기 간격을 설정할 수 있습니다. TV에서 재생 위치와 전체 길이를 보내면 위쪽에 시간 막대가 나타납니다. 드래그해 시간을 확인하고 손을 떼면 이동합니다. 실제 위치는 플레이어가 알려 줍니다.
 
 AirPlay를 페어링한 후 제목이나 경과 시간을 누르면 재생 정보가 열립니다. 기능은 플레이어에 따라 다릅니다. 드래그 중 위로 밀어 미세 조정하거나 다이얼을 돌려 확인하거나 시간을 입력하세요. 북마크는 현재 재생에만 유지됩니다. 항목을 식별할 수 있고 30초 이상 이동한 것으로 확인되면 6초 이내에 취소할 수 있습니다. 설정에서 재생 기능을 확인하고 진동을 체험할 수 있습니다.
+
+</details>
 
 ## 화면 예시
 

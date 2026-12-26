@@ -12,6 +12,20 @@
 
 [简体中文](zh-Hans.md) · [繁體中文](zh-Hant.md) · [English](../../README.md) · [日本語](ja.md) · [한국어](ko.md) · [Deutsch](de.md) · [Français](fr.md) · [Español](es.md) · **Italiano** · [Português](pt.md) · [Русский](ru.md) · [العربية](ar.md) · [ไทย](th.md) · [Tiếng Việt](vi.md) · [Bahasa Indonesia](id.md)
 
+## Controlli di riproduzione sul telefono
+
+<p align="center">
+  <a href="../images/it/playback-details.png"><img src="../images/it/playback-details.png" width="32%" alt="Dettagli di riproduzione"></a>
+  <a href="../images/it/ring-seek.gif"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../images/it/ring-seek.png"><img src="../images/it/ring-seek.gif" width="32%" alt="Spostarsi con l’anello"></picture></a>
+  <a href="../images/it/sleep-timer.png"><img src="../images/it/sleep-timer.png" width="32%" alt="Timer di spegnimento"></a>
+</p>
+
+<p align="center"><sub>Esempio con una serie di fantasia. Abbina tramite AirPlay per vedere i dettagli. La copertina e lo spostamento nel video dipendono dal lettore.</sub></p>
+
+- **Dettagli di riproduzione** Tocca la copertina o il titolo per vedere l’avanzamento, inserire un tempo o aggiungere un segnalibro per la sessione.
+- **Spostarsi con l’anello** Scorri lungo il bordo esterno in senso orario e solleva il dito per passare da 17:12 a 17:30. Gira in senso antiorario per tornare indietro.
+- **Timer di spegnimento** Scorri verso l’alto e apri il timer. Nell’esempio, Apple TV va in stop dopo 30 minuti. Puoi anche scegliere di mettere in pausa la riproduzione.
+
 ## Telecomando
 
 <p align="center"><img src="../images/it/controller.png" width="600" alt="Touchpad a sinistra e anello direzionale a destra"></p>
@@ -20,6 +34,9 @@
 
 Scorri per sfogliare i titoli e tocca per scegliere, oppure usa l’anello e premi al centro per confermare. Cambia modalità in alto a destra. TapRemote ricorda la scelta.
 
+<details>
+<summary>Abbinamento AirPlay, gesti, autorizzazioni del timer e personalizzazione</summary>
+
 Sul telefono, quando la barra di avanzamento è regolabile, scorri lungo l’anello esterno per vedere la nuova posizione. Ruota in senso orario per avanzare o antiorario per tornare indietro. Di default un giro vale 60 secondi. Rilascia per confermare o scorri al centro per annullare.
 
 Scorri verso l’alto e tieni premuta una scorciatoia per ordinarne fino a tre. Il timer mette Apple TV in standby o in pausa. Rimani sulla stessa rete e consenti le sveglie esatte. Dalla notifica puoi prolungare o annullare il timer. Nelle impostazioni puoi modificare la vista, i tasti, la sensibilità della ghiera e le vibrazioni.
@@ -27,6 +44,8 @@ Scorri verso l’alto e tieni premuta una scorciatoia per ordinarne fino a tre. 
 Puoi personalizzare gli intervalli dei salti avanti e indietro sotto il touchpad. Quando la TV comunica posizione e durata, in alto appare una barra. Trascina per vedere il tempo e rilascia per spostarti. Il lettore conferma la posizione effettiva.
 
 Dopo aver abbinato AirPlay, tocca il titolo o il tempo trascorso per vedere i dettagli. Le funzioni dipendono dal lettore. Trascina verso l’alto per regolare con precisione, ruota la rotella e conferma o inserisci un tempo. I segnalibri durano una sessione. Per i contenuti identificati puoi annullare entro sei secondi un salto confermato di almeno 30 secondi. Nelle impostazioni puoi verificare le funzioni e provare la vibrazione.
+
+</details>
 
 ## Schermate
 

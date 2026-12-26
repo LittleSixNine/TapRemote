@@ -12,6 +12,20 @@
 
 [简体中文](zh-Hans.md) · [繁體中文](zh-Hant.md) · [English](../../README.md) · [日本語](ja.md) · [한국어](ko.md) · [Deutsch](de.md) · [Français](fr.md) · **Español** · [Italiano](it.md) · [Português](pt.md) · [Русский](ru.md) · [العربية](ar.md) · [ไทย](th.md) · [Tiếng Việt](vi.md) · [Bahasa Indonesia](id.md)
 
+## Control de reproducción en el teléfono
+
+<p align="center">
+  <a href="../images/es/playback-details.png"><img src="../images/es/playback-details.png" width="32%" alt="Detalles de reproducción"></a>
+  <a href="../images/es/ring-seek.gif"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../images/es/ring-seek.png"><img src="../images/es/ring-seek.gif" width="32%" alt="Avance con el anillo"></picture></a>
+  <a href="../images/es/sleep-timer.png"><img src="../images/es/sleep-timer.png" width="32%" alt="Temporizador de reposo"></a>
+</p>
+
+<p align="center"><sub>Ejemplo con una serie ficticia. Enlaza con AirPlay para ver los detalles. La portada y la opción de avanzar o retroceder dependen del reproductor.</sub></p>
+
+- **Detalles de reproducción** Toca la portada o el título para ver el progreso, introducir un tiempo o añadir un marcador para esta sesión.
+- **Avance con el anillo** Desliza el dedo por el borde exterior en sentido horario y suéltalo para pasar de 17:12 a 17:30. Gira en sentido contrario para retroceder.
+- **Temporizador de reposo** Desliza hacia arriba y abre el temporizador. En el ejemplo, el Apple TV entra en reposo a los 30 minutos. También puedes pausar la reproducción.
+
 ## Mando a distancia
 
 <p align="center"><img src="../images/es/controller.png" width="600" alt="Panel táctil a la izquierda y anillo de dirección a la derecha"></p>
@@ -20,6 +34,9 @@
 
 Desliza el dedo para explorar y toca para seleccionar, o navega con el anillo y pulsa el centro para confirmar. Cambia de modo arriba a la derecha. TapRemote recuerda tu elección.
 
+<details>
+<summary>Enlace con AirPlay, gestos, permisos del temporizador y personalización</summary>
+
 En el teléfono, cuando puedas ajustar la barra de progreso, recorre el aro exterior para ver la nueva posición. Gira en sentido horario para avanzar y al contrario para retroceder. Por defecto, una vuelta equivale a 60 segundos. Suelta para saltar o desliza hacia el centro para cancelar.
 
 Desliza hacia arriba y mantén pulsado un atajo para organizar hasta tres. El temporizador pone el Apple TV en reposo o pausa la reproducción. Mantén el móvil en la misma red y permite las alarmas exactas. La notificación permite ampliar o cancelar el temporizador. En Ajustes puedes modificar la vista, los botones, la sensibilidad del dial y la vibración.
@@ -27,6 +44,8 @@ Desliza hacia arriba y mantén pulsado un atajo para organizar hasta tres. El te
 Puedes ajustar los intervalos de retroceso y avance bajo el panel. Cuando el televisor comunica la posición y la duración, aparece una barra arriba. Arrastra para ver el tiempo y suelta para saltar. El reproductor confirma la posición final.
 
 Tras enlazar AirPlay, toca el título o el tiempo transcurrido para ver los detalles. Las funciones dependen del reproductor. Desliza hacia arriba al arrastrar para afinar, gira la rueda y confirma o introduce el tiempo. Los marcadores duran una sesión. Si se identifica el contenido y se confirma un salto de al menos 30 segundos, tienes seis segundos para deshacerlo. En Ajustes puedes consultar las funciones y probar la vibración.
+
+</details>
 
 ## Capturas de pantalla
 

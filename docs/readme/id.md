@@ -12,6 +12,20 @@
 
 [简体中文](zh-Hans.md) · [繁體中文](zh-Hant.md) · [English](../../README.md) · [日本語](ja.md) · [한국어](ko.md) · [Deutsch](de.md) · [Français](fr.md) · [Español](es.md) · [Italiano](it.md) · [Português](pt.md) · [Русский](ru.md) · [العربية](ar.md) · [ไทย](th.md) · [Tiếng Việt](vi.md) · **Bahasa Indonesia**
 
+## Kontrol pemutaran di ponsel
+
+<p align="center">
+  <a href="../images/id/playback-details.png"><img src="../images/id/playback-details.png" width="32%" alt="Detail pemutaran"></a>
+  <a href="../images/id/ring-seek.gif"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../images/id/ring-seek.png"><img src="../images/id/ring-seek.gif" width="32%" alt="Geser di tepi cincin"></picture></a>
+  <a href="../images/id/sleep-timer.png"><img src="../images/id/sleep-timer.png" width="32%" alt="Timer tidur"></a>
+</p>
+
+<p align="center"><sub>Contoh menggunakan serial fiktif. Pasangkan melalui AirPlay untuk melihat detail. Tampilan sampul dan fitur untuk maju atau mundur bergantung pada pemutar.</sub></p>
+
+- **Detail pemutaran** Ketuk sampul atau judul untuk melihat progres, memasukkan waktu, atau menambahkan penanda untuk sesi ini.
+- **Geser di tepi cincin** Usap tepi luar searah jarum jam lalu lepaskan untuk maju dari 17:12 ke 17:30. Usap ke arah sebaliknya untuk mundur.
+- **Timer tidur** Usap ke atas dan buka timer. Pada contoh ini, Apple TV masuk ke mode tidur setelah 30 menit. Anda juga dapat memilih untuk menjeda pemutaran.
+
 ## Layar utama remote
 
 <p align="center"><img src="../images/id/controller.png" width="600" alt="Panel sentuh di kiri dan cincin navigasi di kanan"></p>
@@ -20,6 +34,9 @@
 
 Usap untuk menelusuri judul dan ketuk untuk memilih, atau arahkan dengan cincin lalu tekan bagian tengah untuk mengonfirmasi. Ganti mode di kanan atas. TapRemote akan mengingat pilihan Anda.
 
+<details>
+<summary>Pemasangan AirPlay, gestur, izin timer, dan penyesuaian</summary>
+
 Saat posisi pemutaran dapat diatur di ponsel, geser jari mengikuti cincin luar untuk melihat posisi baru. Putar searah jarum jam untuk maju atau sebaliknya untuk mundur. Secara bawaan, satu putaran setara dengan 60 detik. Lepas untuk berpindah atau geser ke tengah untuk membatalkan.
 
 Geser ke atas dan tahan pintasan untuk mengatur hingga tiga pintasan. Timer dapat menidurkan Apple TV atau menjeda pemutaran. Tetap di jaringan yang sama dan izinkan alarm tepat waktu. Perpanjang atau batalkan lewat notifikasi. Sesuaikan tampilan, tombol, sensitivitas putaran, dan getaran di pengaturan.
@@ -27,6 +44,8 @@ Geser ke atas dan tahan pintasan untuk mengatur hingga tiga pintasan. Timer dapa
 Atur interval lompat mundur dan maju pada tombol di bawah panel. Saat TV mengirim posisi dan durasi, bilah waktu muncul di atas. Seret untuk melihat waktu tujuan lalu lepaskan untuk berpindah. Posisi akhir mengikuti laporan pemutar.
 
 Setelah memasangkan AirPlay, ketuk judul atau waktu yang telah berlalu untuk melihat detail. Fitur tergantung pada pemutar. Geser ke atas untuk menyesuaikan, putar roda lalu konfirmasi, atau masukkan waktu. Markah hanya berlaku selama sesi ini. Untuk media yang dikenali, lompatan terkonfirmasi setidaknya 30 detik dapat diurungkan dalam enam detik. Periksa fitur dan coba getaran di pengaturan.
+
+</details>
 
 ## Tangkapan layar
 

@@ -12,6 +12,20 @@
 
 [简体中文](zh-Hans.md) · [繁體中文](zh-Hant.md) · [English](../../README.md) · [日本語](ja.md) · [한국어](ko.md) · [Deutsch](de.md) · **Français** · [Español](es.md) · [Italiano](it.md) · [Português](pt.md) · [Русский](ru.md) · [العربية](ar.md) · [ไทย](th.md) · [Tiếng Việt](vi.md) · [Bahasa Indonesia](id.md)
 
+## Piloter la lecture depuis le téléphone
+
+<p align="center">
+  <a href="../images/fr/playback-details.png"><img src="../images/fr/playback-details.png" width="32%" alt="Détails de lecture"></a>
+  <a href="../images/fr/ring-seek.gif"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../images/fr/ring-seek.png"><img src="../images/fr/ring-seek.gif" width="32%" alt="Navigation avec l’anneau"></picture></a>
+  <a href="../images/fr/sleep-timer.png"><img src="../images/fr/sleep-timer.png" width="32%" alt="Minuterie de veille"></a>
+</p>
+
+<p align="center"><sub>Exemple avec une série fictive. Jumelez via AirPlay pour afficher les détails. La jaquette et la navigation dans la vidéo dépendent du lecteur.</sub></p>
+
+- **Détails de lecture** Touchez la jaquette ou le titre pour voir la progression, saisir un temps ou ajouter un signet pour la session.
+- **Navigation avec l’anneau** Suivez le bord extérieur dans le sens horaire et relâchez pour passer de 17:12 à 17:30. Tournez dans l’autre sens pour reculer.
+- **Minuterie de veille** Balayez vers le haut et ouvrez la minuterie. Ici, l’Apple TV se met en veille après 30 minutes. Vous pouvez aussi choisir de suspendre la lecture.
+
 ## Télécommande
 
 <p align="center"><img src="../images/fr/controller.png" width="600" alt="Pavé tactile à gauche, anneau directionnel à droite"></p>
@@ -20,6 +34,9 @@
 
 Balayez le pavé pour parcourir les titres et touchez-le pour valider. Avec l’anneau, appuyez au centre pour confirmer. Changez de mode en haut à droite. TapRemote mémorise votre choix.
 
+<details>
+<summary>Jumelage AirPlay, gestes, autorisations de la minuterie et personnalisation</summary>
+
 Sur le téléphone, quand la barre de lecture est réglable, suivez le cercle extérieur pour prévisualiser la position. Tournez dans le sens horaire pour avancer ou en sens inverse pour reculer. Par défaut, un tour correspond à 60 secondes. Relâchez pour valider ou glissez vers le centre pour annuler.
 
 Balayez vers le haut et maintenez un raccourci pour en organiser trois au maximum. La minuterie met l’Apple TV en veille ou en pause. Restez sur le même réseau et autorisez les alarmes exactes. La notification permet de prolonger ou d’annuler la minuterie. Les réglages permettent de modifier l’affichage, les boutons, la sensibilité de la molette et les vibrations.
@@ -27,6 +44,8 @@ Balayez vers le haut et maintenez un raccourci pour en organiser trois au maximu
 Réglez les intervalles de retour et d’avance sous le pavé. Si le téléviseur indique la position et la durée, une barre apparaît en haut. Faites glisser le curseur pour voir le temps visé, puis relâchez pour y accéder. La position finale dépend du lecteur.
 
 Après jumelage AirPlay, touchez le titre ou le temps écoulé pour afficher les détails. Les fonctions dépendent du lecteur. Glissez vers le haut pour affiner, tournez la molette puis validez ou saisissez un temps. Les repères restent limités à la session. Pour un titre identifié, vous avez six secondes pour annuler un saut confirmé d’au moins 30 secondes. Les réglages permettent de vérifier les fonctions et de tester les vibrations.
+
+</details>
 
 ## Captures d’écran
 

@@ -12,6 +12,20 @@
 
 [简体中文](zh-Hans.md) · [繁體中文](zh-Hant.md) · [English](../../README.md) · [日本語](ja.md) · [한국어](ko.md) · **Deutsch** · [Français](fr.md) · [Español](es.md) · [Italiano](it.md) · [Português](pt.md) · [Русский](ru.md) · [العربية](ar.md) · [ไทย](th.md) · [Tiếng Việt](vi.md) · [Bahasa Indonesia](id.md)
 
+## Wiedergabe auf dem Smartphone steuern
+
+<p align="center">
+  <a href="../images/de/playback-details.png"><img src="../images/de/playback-details.png" width="32%" alt="Wiedergabedetails"></a>
+  <a href="../images/de/ring-seek.gif"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../images/de/ring-seek.png"><img src="../images/de/ring-seek.gif" width="32%" alt="Mit dem Ring spulen"></picture></a>
+  <a href="../images/de/sleep-timer.png"><img src="../images/de/sleep-timer.png" width="32%" alt="Ausschalttimer"></a>
+</p>
+
+<p align="center"><sub>Beispiel mit einer fiktiven Serie. Für Wiedergabedetails per AirPlay koppeln. Cover und Spulfunktion hängen vom Player ab.</sub></p>
+
+- **Wiedergabedetails** Ein Tipp auf das Cover oder den Titel öffnet die Zeitleiste, die Zeiteingabe und die Lesezeichen der aktuellen Sitzung.
+- **Mit dem Ring spulen** Am äußeren Ring im Uhrzeigersinn entlangstreichen und loslassen, um von 17:12 auf 17:30 zu springen. Gegen den Uhrzeigersinn geht es zurück.
+- **Ausschalttimer** Nach oben wischen und den Timer öffnen. Im Beispiel wechselt das Apple TV nach 30 Minuten in den Ruhezustand. Alternativ lässt sich die Wiedergabe pausieren.
+
 ## Fernbedienung
 
 <p align="center"><img src="../images/de/controller.png" width="600" alt="Links das Touchpad, rechts der Steuerring"></p>
@@ -20,6 +34,9 @@
 
 Zum Blättern wischen und zum Auswählen tippen. Alternativ mit dem Ring navigieren und in der Mitte bestätigen. Oben rechts wechseln Sie den Modus. TapRemote merkt sich die Auswahl.
 
+<details>
+<summary>AirPlay-Kopplung, Gesten, Timer-Berechtigungen und Anpassungen</summary>
+
 Wenn sich die Zeitleiste auf dem Smartphone verschieben lässt, streiche am äußeren Ring entlang. Im Uhrzeigersinn spulst du vor, in Gegenrichtung zurück. Standardmäßig entspricht eine Runde 60 Sekunden. Lass los, um zur angezeigten Stelle zu springen, oder ziehe den Finger zum Abbrechen in die Mitte.
 
 Nach oben wischen und eine Aktion gedrückt halten, um bis zu drei anzuordnen. Der Timer versetzt Apple TV in den Ruhezustand oder pausiert die Wiedergabe. Im selben Netz bleiben und exakte Alarme erlauben. Über die Benachrichtigung lässt sich der Timer verlängern oder abbrechen. Anzeige, Tastenanordnung, Größe, Drehverhalten und Vibration lassen sich in den Einstellungen anpassen.
@@ -27,6 +44,8 @@ Nach oben wischen und eine Aktion gedrückt halten, um bis zu drei anzuordnen. D
 Die Sprungweiten für Vor- und Rücklauf unter dem Touchpad sind einstellbar. Meldet der Fernseher Position und Dauer, erscheint oben eine Zeitleiste. Ziehen zeigt die Zielzeit, Loslassen springt dorthin. Maßgeblich ist die Rückmeldung des Players.
 
 Nach der AirPlay-Kopplung öffnen Titel oder verstrichene Zeit die Wiedergabedetails. Die Funktionen hängen vom Player ab. Für feinere Schritte beim Ziehen nach oben gleiten, das Rad drehen und bestätigen oder eine Zeit eingeben. Marken gelten nur für diese Sitzung. Bei einem erkannten Titel lassen sich bestätigte Sprünge ab 30 Sekunden sechs Sekunden lang rückgängig machen. In den Einstellungen kannst du Funktionen prüfen und die Haptik testen.
+
+</details>
 
 ## Bildschirmfotos
 

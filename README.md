@@ -12,6 +12,20 @@
 
 [简体中文](docs/readme/zh-Hans.md) · [繁體中文](docs/readme/zh-Hant.md) · **English** · [日本語](docs/readme/ja.md) · [한국어](docs/readme/ko.md) · [Deutsch](docs/readme/de.md) · [Français](docs/readme/fr.md) · [Español](docs/readme/es.md) · [Italiano](docs/readme/it.md) · [Português](docs/readme/pt.md) · [Русский](docs/readme/ru.md) · [العربية](docs/readme/ar.md) · [ไทย](docs/readme/th.md) · [Tiếng Việt](docs/readme/vi.md) · [Bahasa Indonesia](docs/readme/id.md)
 
+## Playback on your phone
+
+<p align="center">
+  <a href="docs/images/en/playback-details.png"><img src="docs/images/en/playback-details.png" width="32%" alt="Playback details"></a>
+  <a href="docs/images/en/ring-seek.gif"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/images/en/ring-seek.png"><img src="docs/images/en/ring-seek.gif" width="32%" alt="Seek with the ring"></picture></a>
+  <a href="docs/images/en/sleep-timer.png"><img src="docs/images/en/sleep-timer.png" width="32%" alt="Sleep timer"></a>
+</p>
+
+<p align="center"><sub>Demo with a fictional show. Pair via AirPlay for playback details. Artwork and seeking depend on the player.</sub></p>
+
+- **Playback details** Tap the artwork or title to check progress, enter a time or bookmark a moment in this session.
+- **Seek with the ring** Trace the outer ring clockwise and lift to jump from 17:12 to 17:30. Turn counterclockwise to rewind.
+- **Sleep timer** Swipe up and tap Timer. The example puts Apple TV to sleep after 30 minutes. You can also choose to pause playback.
+
 ## Remote
 
 <p align="center"><img src="docs/images/en/controller.png" width="600" alt="Touchpad on the left, directional ring on the right"></p>
@@ -19,6 +33,9 @@
 <p align="center"><sub>Touchpad on the left, directional ring on the right</sub></p>
 
 Swipe to browse and tap to select, or use the ring to navigate and press the center to confirm. Switch modes in the top right. TapRemote remembers your choice.
+
+<details>
+<summary>AirPlay pairing, gestures, timer permissions and customization</summary>
 
 On the phone, when the timeline is adjustable, slide around the outer ring to preview a new position. Turn clockwise to go forward or counterclockwise to go back. Each turn moves 60 seconds by default. Lift to seek or slide into the center to cancel.
 
@@ -31,6 +48,8 @@ On first use, the timer offers a permissions check when settings need attention.
 The sleep timer sends sleep or pause to the selected Apple TV after 1–180 minutes. Tap the countdown to edit it. Enable exact alarms for accurate timing and notifications to add 15 minutes or cancel from the lock screen. Keep the phone on the same network. Changing TVs or restarting the phone cancels the timer. A delay beyond one minute cancels the action. Display power depends on the TV and HDMI-CEC.
 
 With optional AirPlay pairing, tap the title, artwork or elapsed time to open playback details. The player determines what is available. If seeking is enabled, slide upward while dragging for finer control, turn the dial and confirm, or enter a time. Bookmarks last for this playback session. For a confirmed jump of at least 30 seconds, Undo is available for six seconds when the item can be identified. Check capabilities under Settings → Playback. Try the button and dial feedback under Controls without sending commands.
+
+</details>
 
 ## Screenshots
 

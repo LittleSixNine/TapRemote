@@ -12,6 +12,20 @@
 
 **简体中文** · [繁體中文](zh-Hant.md) · [English](../../README.md) · [日本語](ja.md) · [한국어](ko.md) · [Deutsch](de.md) · [Français](fr.md) · [Español](es.md) · [Italiano](it.md) · [Português](pt.md) · [Русский](ru.md) · [العربية](ar.md) · [ไทย](th.md) · [Tiếng Việt](vi.md) · [Bahasa Indonesia](id.md)
 
+## 手机播放控制
+
+<p align="center">
+  <a href="../images/playback-details.png"><img src="../images/playback-details.png" width="32%" alt="播放详情"></a>
+  <a href="../images/ring-seek.gif"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../images/ring-seek.png"><img src="../images/ring-seek.gif" width="32%" alt="圆盘调节进度"></picture></a>
+  <a href="../images/sleep-timer.png"><img src="../images/sleep-timer.png" width="32%" alt="定时关机"></a>
+</p>
+
+<p align="center"><sub>图中为虚构节目。配对隔空播放后可查看详情，能否显示封面、调节进度取决于播放器。</sub></p>
+
+- **播放详情**　点封面或片名，查看进度、输入时间或添加本次播放书签。
+- **圆盘调节进度**　沿外圈顺时针转动，预览从 17:12 变为 17:30，松手就能快进 18 秒。逆时针转动可后退。
+- **定时关机**　上滑打开应用列表，点「定时」，选择 30 分钟后让 Apple TV 休眠，也可以只暂停播放。
+
 ## 控制器主界面
 
 <p align="center">
@@ -21,6 +35,9 @@
 <p align="center"><sub>主界面预览 · 左侧为触控板，右侧为圆形方向键</sub></p>
 
 在触控板上轻扫选片、轻点确认，或用圆环控制方向、按中心确认。点右上角的图标切换模式，下次打开会沿用上次的选择。
+
+<details>
+<summary>播放配对、手势、定时权限与自定义设置</summary>
 
 手机主界面的时间轴可拖动时，手指沿外圈画圈就能预览进度。顺时针快进，逆时针快退，默认一圈 60 秒。慢转时每秒一小格，每 5 秒一大格。松手跳转，滑入圆心取消。原地按住外圈仍可持续控制方向。
 
@@ -41,6 +58,8 @@
 **显示与布局**　在设置中选择节目与进度、仅进度或仅遥控，调节封面和环境色。底部按键可选标准、左手、自定义和三档大小。长按拖动或依次点两个按键交换，点「保存」生效。
 
 **遥控操作**　在「圆盘灵敏度」中选择每圈 30、60 或 120 秒，试转并调节起手灵敏度。「振动强度」可以分别调整按键、圆盘刻度，轻柔触感会省略细格。试用不会控制电视。触感表示手机识别了手势，执行结果以电视回报为准。
+
+</details>
 
 ## 功能截图
 

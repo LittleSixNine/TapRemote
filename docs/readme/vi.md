@@ -12,6 +12,20 @@
 
 [简体中文](zh-Hans.md) · [繁體中文](zh-Hant.md) · [English](../../README.md) · [日本語](ja.md) · [한국어](ko.md) · [Deutsch](de.md) · [Français](fr.md) · [Español](es.md) · [Italiano](it.md) · [Português](pt.md) · [Русский](ru.md) · [العربية](ar.md) · [ไทย](th.md) · **Tiếng Việt** · [Bahasa Indonesia](id.md)
 
+## Điều khiển phát trên điện thoại
+
+<p align="center">
+  <a href="../images/vi/playback-details.png"><img src="../images/vi/playback-details.png" width="32%" alt="Chi tiết phát"></a>
+  <a href="../images/vi/ring-seek.gif"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../images/vi/ring-seek.png"><img src="../images/vi/ring-seek.gif" width="32%" alt="Tua bằng vòng tròn"></picture></a>
+  <a href="../images/vi/sleep-timer.png"><img src="../images/vi/sleep-timer.png" width="32%" alt="Hẹn giờ ngủ"></a>
+</p>
+
+<p align="center"><sub>Ví dụ sử dụng một bộ phim giả định. Ghép đôi qua AirPlay để xem chi tiết. Ảnh bìa và khả năng tua phụ thuộc vào trình phát.</sub></p>
+
+- **Chi tiết phát** Chạm vào ảnh bìa hoặc tiêu đề để xem tiến độ, nhập thời gian hoặc đánh dấu một vị trí cho phiên phát này.
+- **Tua bằng vòng tròn** Vuốt theo chiều kim đồng hồ dọc mép ngoài rồi thả tay để tua từ 17:12 đến 17:30. Vuốt ngược chiều để tua lại.
+- **Hẹn giờ ngủ** Vuốt lên và mở bộ hẹn giờ. Trong ví dụ này, Apple TV sẽ chuyển sang chế độ ngủ sau 30 phút. Bạn cũng có thể chọn tạm dừng phát.
+
 ## Màn hình điều khiển
 
 <p align="center"><img src="../images/vi/controller.png" width="600" alt="Bàn di cảm ứng bên trái, vòng điều hướng bên phải"></p>
@@ -20,6 +34,9 @@
 
 Vuốt để duyệt phim rồi chạm để chọn, hoặc dùng vòng điều hướng và nhấn vào giữa để xác nhận. Chuyển chế độ ở góc trên bên phải. TapRemote sẽ nhớ lựa chọn của bạn.
 
+<details>
+<summary>Ghép đôi AirPlay, cử chỉ, quyền hẹn giờ và tùy chỉnh</summary>
+
 Khi có thể kéo thanh thời gian trên điện thoại, hãy vuốt theo vòng ngoài để xem trước vị trí phát. Xoay theo chiều kim đồng hồ để tua tới hoặc ngược chiều để tua lui. Theo mặc định, mỗi vòng tương ứng 60 giây. Nhấc tay để chuyển tới vị trí đó hoặc vuốt vào giữa để hủy.
 
 Vuốt lên và nhấn giữ một lối tắt để sắp xếp tối đa ba mục. Hẹn giờ để Apple TV chuyển sang chế độ ngủ hoặc tạm dừng. Giữ điện thoại cùng mạng và cho phép báo thức chính xác. Có thể gia hạn hoặc hủy từ thông báo. Mở cài đặt để chỉnh màn hình, nút, độ nhạy vòng xoay và độ rung.
@@ -27,6 +44,8 @@ Vuốt lên và nhấn giữ một lối tắt để sắp xếp tối đa ba m�
 Bạn có thể đặt khoảng thời gian tua lùi và tua tới cho các nút dưới bàn di. Khi TV gửi vị trí và tổng thời lượng, thanh thời gian sẽ hiện ở trên. Kéo để xem mốc thời gian rồi thả để chuyển đến đó. Vị trí thực tế do trình phát xác nhận.
 
 Sau khi ghép đôi AirPlay, chạm vào tiêu đề hoặc thời gian đã phát để mở chi tiết. Tính năng tùy thuộc vào trình phát. Kéo lên để tinh chỉnh, xoay núm rồi xác nhận hoặc nhập thời gian. Dấu trang chỉ có hiệu lực trong phiên hiện tại. Với nội dung đã nhận diện, bạn có sáu giây để hoàn tác sau khi xác nhận tua ít nhất 30 giây. Vào phần cài đặt để xem tính năng và thử rung.
+
+</details>
 
 ## Ảnh chụp màn hình
 

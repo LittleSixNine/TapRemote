@@ -12,6 +12,20 @@
 
 [简体中文](zh-Hans.md) · **繁體中文** · [English](../../README.md) · [日本語](ja.md) · [한국어](ko.md) · [Deutsch](de.md) · [Français](fr.md) · [Español](es.md) · [Italiano](it.md) · [Português](pt.md) · [Русский](ru.md) · [العربية](ar.md) · [ไทย](th.md) · [Tiếng Việt](vi.md) · [Bahasa Indonesia](id.md)
 
+## 手機播放控制
+
+<p align="center">
+  <a href="../images/zh-Hant/playback-details.png"><img src="../images/zh-Hant/playback-details.png" width="32%" alt="播放詳情"></a>
+  <a href="../images/zh-Hant/ring-seek.gif"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../images/zh-Hant/ring-seek.png"><img src="../images/zh-Hant/ring-seek.gif" width="32%" alt="圓盤調整進度"></picture></a>
+  <a href="../images/zh-Hant/sleep-timer.png"><img src="../images/zh-Hant/sleep-timer.png" width="32%" alt="定時關機"></a>
+</p>
+
+<p align="center"><sub>圖中為虛構節目。配對 AirPlay 後可查看詳情，能否顯示封面、調整進度取決於播放器。</sub></p>
+
+- **播放詳情**　點一下封面或片名，即可查看進度、輸入時間或新增本次播放的書籤。
+- **圓盤調整進度**　沿外圈順時針轉動後放開，即可從 17:12 快轉到 17:30。逆時針轉動可倒轉。
+- **定時關機**　向上滑動後點「定時」。圖中設定 30 分鐘後讓 Apple TV 睡眠，也可以選擇暫停播放。
+
 ## 遙控器主畫面
 
 <p align="center"><img src="../images/zh-Hant/controller.png" width="600" alt="左側為觸控板，右側為環形方向鍵"></p>
@@ -20,6 +34,9 @@
 
 在觸控板上滑動選片、點一下確認，或用圓環控制方向、按中央確認。點右上角切換模式，下次開啟時會沿用上次的選擇。
 
+<details>
+<summary>播放配對、手勢、定時權限與自訂設定</summary>
+
 手機主畫面的時間軸可拖曳時，沿外圈畫圈即可預覽進度。順時針快轉，逆時針倒轉，預設一圈 60 秒。放開手指即可跳轉，滑入圓心則取消。
 
 上滑開啟應用程式列表，長按膠囊可排序或更換最多三個捷徑。定時可讓 Apple TV 睡眠或暫停，允許精確計時和通知即可準時提醒、延長或取消。請讓手機與電視保持在同一網路。「設定」可調整節目顯示、按鍵位置與大小、圓盤靈敏度，以及按鍵與刻度的震動強度。
@@ -27,6 +44,8 @@
 觸控板下方的快退和快進按鈕可自訂跳轉秒數。電視回報播放位置和總長度後，上方會顯示時間軸。拖曳預覽時間，放開後跳轉，實際進度以播放器回報為準。
 
 在設定中配對「播放詳情」後，點節目或已播放時間即可展開詳情。可用功能依播放器而異。拖曳時往上滑可微調，也可以轉動轉盤後確認或直接輸入時間。書籤只保留在本次播放。能辨識節目且確認跳轉至少 30 秒時，可在 6 秒內復原。在設定中可查看播放能力並試用按鍵和轉盤觸感。
+
+</details>
 
 ## 功能截圖
 
