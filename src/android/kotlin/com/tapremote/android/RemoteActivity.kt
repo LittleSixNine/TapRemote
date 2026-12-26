@@ -11,7 +11,6 @@ import android.content.Intent
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.StateListDrawable
-import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -20,12 +19,10 @@ import android.text.InputType
 import android.text.method.DigitsKeyListener
 import android.util.TypedValue
 import android.view.Gravity
-import android.view.HapticFeedbackConstants
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
-import android.view.WindowInsets
 import android.view.WindowManager
 import android.view.inputmethod.EditorInfo
 import android.widget.Button
@@ -52,7 +49,7 @@ class RemoteActivity:LocalizedActivity() {
     private var isTornDown = false
 
     private val uiPressedKeys = linkedSetOf<RemoteKey>()
-    private val longPressRunnables = linkedMapOf<RemoteKey, Runnable>()
+    private val presses=linkedMapOf<RemoteKey,PressFeedback>()
     private val keyViews = linkedMapOf<RemoteKey, RemoteIcon>()
 
     private lateinit var deviceGlyph: View
@@ -80,7 +77,7 @@ class RemoteActivity:LocalizedActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        configureSystemBars()
+        window.drawDarkPage()
 
         val parsed = parseEndpointFromIntent(intent)
         if (parsed == null) {
@@ -89,6 +86,7 @@ class RemoteActivity:LocalizedActivity() {
             return
         }
         endpoint = parsed
+        SleepTimer.checkDevice(this,endpoint)
 
         transport = CompanionTransport(applicationContext)
         transport.textFocus = { focused ->
@@ -116,9 +114,11 @@ class RemoteActivity:LocalizedActivity() {
             })
         }
         renderConnectionState(ConnectionState.Connecting(endpoint))
+        if(savedInstanceState?.getBoolean("touchLocked")==true && setupStep==0)quick.lock()
     }
 
     override fun onSaveInstanceState(out:Bundle){
+        if(::quick.isInitialized)out.putBoolean("touchLocked",quick.isLocked)
         out.putInt("setupStep",setupStep)
         out.putBoolean("setupFinished",setupFinished)
         out.putBoolean("ring",setupRing)
@@ -187,6 +187,7 @@ class RemoteActivity:LocalizedActivity() {
         super.onStart()
         foreground = true
         updateIrIndicator()
+        if(::quick.isInitialized)quick.onStart()
         if(::timeline.isInitialized)timeline.observe(true)
         if(::top.isInitialized)buildHeader()
         if(setupStep!=0 && uiState is ConnectionState.Connected)showSetup()
@@ -203,6 +204,7 @@ class RemoteActivity:LocalizedActivity() {
 
     override fun onStop() {
         foreground = false
+        if(::quick.isInitialized)quick.onStop()
         if(::timeline.isInitialized)timeline.observe(false)
         hideConnecting()
         super.onStop()
@@ -216,15 +218,28 @@ class RemoteActivity:LocalizedActivity() {
         }
     }
 
+    override fun dispatchTouchEvent(event:MotionEvent):Boolean {
+        // Catch a second finger even when Android would split it off to a
+        // sibling button or the timeline instead of delivering it to the ring.
+        if(event.actionMasked==MotionEvent.ACTION_POINTER_DOWN && ::surface.isInitialized &&
+            surface.mode==2 && surface.isPressed){
+            surface.release()
+            return true
+        }
+        return super.dispatchTouchEvent(event)
+    }
+
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
         if (!hasFocus) {
+            if(::surface.isInitialized)surface.release()
             releaseAllPressedKeysFromUi()
         }
     }
 
     override fun onDestroy() {
         isTornDown = true
+        if(::quick.isInitialized)quick.destroy()
         shelfMotion?.cancel()
         ordering?.dismiss()
         dismissPinDialogSafely()
@@ -289,6 +304,8 @@ class RemoteActivity:LocalizedActivity() {
     private fun disconnectByUser() {
         val activeController = controller ?: return
         ControlsService.stop(this)
+        SleepTimer.cancelDevice(this,endpoint.name)
+        quick.onStart()
         manualDisconnect = true
         pairingCancelled = false
         shouldAutoConnectOnStart = false
@@ -334,7 +351,7 @@ class RemoteActivity:LocalizedActivity() {
     }
 
     private val prefs by lazy { getSharedPreferences("remote",0) }
-    private lateinit var timeline:RemoteTimeline
+    private lateinit var timeline:PlaybackPanel
     private lateinit var modeButton:RemoteIcon
     private lateinit var surface: RemoteSurface
     private lateinit var root: LinearLayout
@@ -343,6 +360,8 @@ class RemoteActivity:LocalizedActivity() {
     private lateinit var bottom: LinearLayout
     private lateinit var selector: LinearLayout
     private lateinit var connection: TextView
+    private lateinit var quick:QuickControls
+    private lateinit var tray:LinearLayout
     private lateinit var apps: AppShelf
     private var choosing=false
     private var appsVisible=false
@@ -403,6 +422,7 @@ class RemoteActivity:LocalizedActivity() {
                 pairingCancelled=false;manualDisconnect=false;lastErrorMessage=null
                 dismissPinDialogSafely()
                 TelevisionList(this).remember(endpoint)
+                quick.onStart()
                 if(setupStep==2)setupStep=3
                 RemoteWidget.refresh(this)
                 ControlsService.sync(this)
@@ -414,6 +434,10 @@ class RemoteActivity:LocalizedActivity() {
             }
             is ConnectionState.Disconnected -> {
                 dismissPinDialogSafely()
+                if(state.reason==DisconnectReason.USER_REQUESTED || state.reason==DisconnectReason.PAIRING_REJECTED){
+                    SleepTimer.cancelDevice(this,endpoint.name)
+                    quick.onStart()
+                }
                 connection.text=resolveDisconnectedMessage(state.reason)+" · "+getString(R.string.retry_suffix)
                 connection.setOnClickListener { retryConnect() }
             }
@@ -445,16 +469,22 @@ class RemoteActivity:LocalizedActivity() {
     private fun row()=LinearLayout(this).apply { gravity=Gravity.CENTER_VERTICAL }
     private fun weighted()=LinearLayout.LayoutParams(0,MATCH_PARENT,1f)
     private val compact get() = resources.configuration.screenHeightDp < 510
+    private val twoColumns get()=compact && resources.configuration.screenWidthDp>=550
     private fun buildContentView(): LinearLayout {
         root=LinearLayout(this).apply {
             orientation=LinearLayout.VERTICAL
             setBackgroundColor(COLOR_BG)
         }
-        applySafeInsets(root,16,if(compact) 4 else 14,if(compact) 4 else 8)
+        root.padForSystemBars(dp(if(twoColumns)8 else 16),dp(if(compact)4 else 14),
+            dp(if(compact)4 else 8),minTop=if(compact)0 else dp(48))
+        val controls=if(twoColumns)LinearLayout(this).apply {
+            orientation=LinearLayout.VERTICAL
+            gravity=Gravity.CENTER_VERTICAL
+        } else root
         top=row().apply {setPadding(dp(4),0,dp(4),0)}
-        root.addView(top,MATCH_PARENT,dp(58))
+        controls.addView(top,MATCH_PARENT,dp(58))
         selector=LinearLayout(this).apply { orientation=LinearLayout.VERTICAL;visibility=View.GONE }
-        root.addView(object:ScrollView(this) {
+        controls.addView(object:ScrollView(this) {
             override fun onMeasure(w:Int,h:Int){
                 super.onMeasure(w,View.MeasureSpec.makeMeasureSpec(dp(if(compact)96 else 210),View.MeasureSpec.AT_MOST))
             }
@@ -464,46 +494,95 @@ class RemoteActivity:LocalizedActivity() {
             gravity=Gravity.CENTER
             setPadding(0,dp(12),0,0)
         }
-        root.addView(connection,MATCH_PARENT,WRAP_CONTENT)
-        timeline=RemoteTimeline(this,endpoint)
-        root.addView(timeline,LinearLayout.LayoutParams(MATCH_PARENT,dp(48)).apply {
-            if(!compact)bottomMargin=-dp(24)
+        controls.addView(connection,MATCH_PARENT,WRAP_CONTENT)
+        surface=RemoteSurface(this)
+        timeline=PlaybackPanel(this,endpoint,surface,
+            controlsHeld={uiPressedKeys.isNotEmpty() || surface.isPressed},
+            onState={caps->
+                keyViews[RemoteKey.PLAY_PAUSE]?.renderPlayback(caps.playing)
+                for(i in 0..1)middle.findViewWithTag<View>("skip$i")?.apply{
+                    isEnabled=caps.canSkip(i==1)
+                    alpha=if(isEnabled)1f else .4f
+                }
+            },
+            play={operation{controller?.tapKey(RemoteKey.PLAY_PAUSE)}},
+            skip={seconds->operation{transport.skip(seconds.toDouble())}},
+            change={next,item->
+                val valid=WidgetPlayback.itemGuard(endpoint,item,next)
+                operation { if(valid())transport.changeItem(next) }
+            })
+        controls.addView(timeline,LinearLayout.LayoutParams(MATCH_PARENT,WRAP_CONTENT).apply{
+            topMargin=dp(if(compact)4 else 12)
         })
-        middle=FrameLayout(this)
+        middle=object:FrameLayout(this){
+            override fun onSizeChanged(w:Int,h:Int,oldw:Int,oldh:Int){
+                super.onSizeChanged(w,h,oldw,oldh)
+                // In very short split windows leave the handle and skip buttons clear.
+                val room=if(h>=dp(116))View.VISIBLE else View.INVISIBLE
+                modeButton.visibility=room
+                surface.visibility=room
+                if(room==View.INVISIBLE && surface.isPressed)surface.release()
+            }
+        }
         apps=AppShelf(this)
+        quick=QuickControls(this,endpoint,::refreshMode,::settings,::keyboard){
+            surface.release()
+            releaseAllPressedKeysFromUi()
+            typing?.dismiss()
+            closeApps()
+        }
+        tray=LinearLayout(this).apply{
+            orientation=LinearLayout.VERTICAL
+            visibility=View.GONE
+            addView(quick.strip,MATCH_PARENT,dp(44))
+            addView(apps,MATCH_PARENT,0)
+        }
         val panel=object:FrameLayout(this) {
             override fun onMeasure(w:Int,h:Int) {
                 val height=View.MeasureSpec.getSize(h)
-                val full=if(apps.visibility==VISIBLE)apps.fit(View.MeasureSpec.getSize(w),height) else 0
+                // Prefer one scrollable row over shrinking the direction ring
+                // to a tiny target when playback details use the upper area.
+                val maxGrid=(height-dp(44)-dp(165)).coerceAtLeast(dp(58))
+                val grid=if(tray.visibility==VISIBLE)apps.fit(View.MeasureSpec.getSize(w),maxGrid) else 0
+                val full=if(tray.visibility==VISIBLE)minOf(height,dp(44)+grid) else 0
                 // Measure the cards at their final size throughout the reveal.
                 val revealed=(full*shelfProgress).roundToInt()
                 middle.layoutParams.height=height-revealed
-                apps.layoutParams.height=full
-                apps.translationY=(full-revealed).toFloat()
+                apps.layoutParams.height=grid
+                tray.layoutParams.height=full
+                tray.translationY=(full-revealed).toFloat()
                 super.onMeasure(w,h)
             }
         }.apply {
             addView(middle,MATCH_PARENT,MATCH_PARENT)
-            addView(apps,FrameLayout.LayoutParams(MATCH_PARENT,0,Gravity.BOTTOM))
+            addView(tray,FrameLayout.LayoutParams(MATCH_PARENT,0,Gravity.BOTTOM))
         }
-        root.addView(panel,LinearLayout.LayoutParams(MATCH_PARENT,0,1f).apply {
-            topMargin=dp(if(compact) 6 else 32);bottomMargin=dp(if(compact) 6 else 40)
+        if(twoColumns){
+            root.orientation=LinearLayout.HORIZONTAL
+            root.addView(panel,LinearLayout.LayoutParams(0,MATCH_PARENT,1f).apply{marginEnd=dp(12)})
+            root.addView(ScrollView(this).apply{
+                isFillViewport=true
+                addView(controls,MATCH_PARENT,WRAP_CONTENT)
+            },LinearLayout.LayoutParams(0,MATCH_PARENT,1.2f))
+        }else root.addView(panel,LinearLayout.LayoutParams(MATCH_PARENT,0,1f).apply {
+            topMargin=dp(if(compact) 4 else 10);bottomMargin=dp(if(compact) 6 else 24)
         })
-        surface=RemoteSurface(this).apply {
+        surface.apply {
             mode=prefs.getInt("navigation",0)
             tap={ key-> runOnWorker { controller?.tapKey(key) } }
-            hold={ key,down-> if(down) onKeyTouchDown(this,key,key.name) else onKeyTouchUp(key) }
+            hold={ key,down-> if(down) onKeyTouchDown(key) else onKeyTouchUp(key) }
             glide={ phase,x,y-> operation { transport.glide(phase,x,y) } }
             drawer={ if(appsVisible) closeApps() else openApps() }
         }
         middle.addView(surface,MATCH_PARENT,MATCH_PARENT)
+        quick.install(middle)
         modeButton=icon("ring","",24f,false).apply {
             currentColor=0xffe2e2e7.toInt()
             background=android.graphics.drawable.InsetDrawable(
                 pressableBox(0xff363638.toInt(),0xff515155.toInt(),Color.TRANSPARENT,dp(18)),dp(6))
             setOnClickListener {
                 if(surface.isPressed)return@setOnClickListener
-                if(surface.isHapticFeedbackEnabled)performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+                pulse(Pulse.LIGHT)
                 prefs.selectNavigation(prefs.switchTarget())
                 updateNavigation()
             }
@@ -530,11 +609,16 @@ class RemoteActivity:LocalizedActivity() {
             val delta=if(i==0) -1.0 else 1.0
             val skip=icon(kind,if(i==0) getString(R.string.back_ten) else getString(R.string.forward_ten),26f,false)
             skip.tag="skip$i"
-            skip.setOnClickListener { operation { transport.skip(delta*skip.seconds) } }
+            skip.setOnClickListener {
+                if(uiState is ConnectionState.Connected){
+                    skip.pulse(Pulse.LIGHT)
+                    operation { transport.skip(delta*skip.seconds) }
+                }
+            }
             middle.addView(skip,FrameLayout.LayoutParams(dp(68),dp(62),Gravity.BOTTOM or if(i==0) Gravity.START else Gravity.END))
         }
         bottom=row()
-        root.addView(bottom,MATCH_PARENT,dp(if(compact)76 else 118))
+        controls.addView(bottom,MATCH_PARENT,dp(if(compact)76 else 118))
         refreshMode()
         return root
     }
@@ -617,7 +701,7 @@ class RemoteActivity:LocalizedActivity() {
 
     override fun onKeyDown(keyCode: Int, event: android.view.KeyEvent): Boolean {
         val key=volumeKey(keyCode) ?: return super.onKeyDown(keyCode,event)
-        if(event.repeatCount==0) onKeyTouchDown(surface,key,getString(R.string.volume))
+        if(event.repeatCount==0) onKeyTouchDown(key)
         return true
     }
     override fun onKeyUp(keyCode: Int, event: android.view.KeyEvent): Boolean {
@@ -687,12 +771,14 @@ class RemoteActivity:LocalizedActivity() {
     }
 
     private fun refreshMode() {
+        quick.onStart()
         if(appsVisible) apps.refreshPreferences()
         if(appsVisible && !prefs.getBoolean("appLauncher",true)){closeApps();return}
         surface.release()
         releaseAllPressedKeysFromUi()
         keyViews.clear()
-        bottom.populateControls(true,!prefs.getBoolean("volumeKeys",false),::bindRemoteKey)
+        presses.clear()
+        bottom.populateControls(true,!prefs.getBoolean("volumeKeys",false),bind=::bindRemoteKey)
         updateIrIndicator()
         keyViews.values.forEach {it.isEnabled=uiState is ConnectionState.Connected}
         updateNavigation()
@@ -707,19 +793,19 @@ class RemoteActivity:LocalizedActivity() {
             button.contentDescription=(if(i==0)getString(R.string.skip_back) else getString(R.string.skip_forward))+" "+getString(R.string.seconds_suffix, seconds)
             button.invalidate()
         }
+        timeline.refresh()
         middle.findViewWithTag<View>("handle").visibility=if(prefs.getBoolean("appLauncher",true)) View.VISIBLE else View.GONE
     }
 
     private fun updateNavigation(){
         surface.mode=prefs.getInt("navigation",0)
         val labels=intArrayOf(R.string.swipe_pad,R.string.continuous_pad,R.string.ring_pad)
-        surface.contentDescription=getString(labels[surface.mode])
+        surface.contentDescription=getString(if(surface.mode==2)R.string.ring_hint else labels[surface.mode])
         val target=prefs.switchTarget()
         modeButton.kind=if(target==2)"ring" else "pad"
         modeButton.contentDescription=getString(labels[target])
         modeButton.tooltipText=modeButton.contentDescription
-        for(i in 0..1) middle.findViewWithTag<View>("skip$i").visibility=
-            if(surface.mode==2) View.GONE else View.VISIBLE
+
     }
 
     private fun animateShelf(open:Boolean){
@@ -731,10 +817,14 @@ class RemoteActivity:LocalizedActivity() {
             interpolator=android.view.animation.PathInterpolator(.22f,0f,.2f,1f)
             addUpdateListener{
                 shelfProgress=it.animatedValue as Float
-                apps.alpha=shelfProgress
+                tray.alpha=shelfProgress
                 handle.rotation=180f*shelfProgress
                 middle.requestLayout()
-                if(!open && shelfProgress==0f)apps.clearShelf()
+                if(!open && shelfProgress==0f){
+                    apps.clearShelf()
+                    tray.visibility=View.GONE
+                    timeline.foldedForApps=false
+                }
             }
             start()
         }
@@ -744,6 +834,7 @@ class RemoteActivity:LocalizedActivity() {
         if(!appsVisible) return
         lastRequest++
         appsVisible=false
+        quick.setOpen(false)
         surface.expanded=false
         animateShelf(false)
     }
@@ -751,37 +842,22 @@ class RemoteActivity:LocalizedActivity() {
     private fun openApps(){
         if(uiState !is ConnectionState.Connected || appsVisible || !prefs.getBoolean("appLauncher",true)) return
         appsVisible=true
+        if(!twoColumns && root.height>0 && root.height<dp(700))timeline.foldedForApps=true
+        quick.setOpen(true)
         val id=++lastRequest
         surface.expanded=true
         val loading=textView(getString(R.string.loading_grid),16f,COLOR_SUBTEXT,false).apply {gravity=Gravity.CENTER}
-        fun reveal(){
-            if(apps.visibility!=View.VISIBLE){
-                // Pre-size the first grid before show() creates any cards.
-                apps.fit(middle.width,middle.height)
-                apps.visibility=View.VISIBLE
-                animateShelf(true)
-            }
-        }
-        if(apps.visibility==View.VISIBLE)animateShelf(true)
-        // Fast replies reveal the actual grid. Only show a loading view on slow links.
-        val delayed=Runnable{
-            if(id==lastRequest && apps.visibility!=View.VISIBLE){
-                apps.addView(loading,MATCH_PARENT,MATCH_PARENT)
-                reveal()
-            }
-        }
-        mainHandler.postDelayed(delayed,120)
+        // Quick controls work while the TV app list is still loading.
+        tray.visibility=View.VISIBLE
+        apps.visibility=View.VISIBLE
+        apps.removeAllViews()
+        apps.addView(loading,MATCH_PARENT,MATCH_PARENT)
+        animateShelf(true)
         runOnWorker {
             val entries=try {transport.applications()} catch (_:Exception){null}
             onScreen {
-                mainHandler.removeCallbacks(delayed)
                 if(id!=lastRequest)return@onScreen
-                reveal()
                 if(entries.isNullOrEmpty()){
-                    if(loading.parent==null){
-                        apps.removeAllViews()
-                        apps.addView(loading,MATCH_PARENT,MATCH_PARENT)
-                    }
                     loading.text=if(entries==null)getString(R.string.retry_apps) else getString(R.string.no_apps)
                     loading.setOnClickListener {closeApps();openApps()}
                     return@onScreen
@@ -801,7 +877,7 @@ class RemoteActivity:LocalizedActivity() {
     }
 
     private fun keyboard(){
-        if(typing!=null || uiState !is ConnectionState.Connected)return
+        if(typing!=null || uiState !is ConnectionState.Connected || quick.isLocked)return
         val bar=row().apply{setPadding(dp(16),dp(8),dp(16),dp(8))}
         val entry=EditText(this).apply {
             hint=getString(R.string.type_tv)
@@ -1167,7 +1243,13 @@ class RemoteActivity:LocalizedActivity() {
     private fun bindRemoteKey(view: RemoteIcon, key: RemoteKey, label: String) {
         keyViews[key] = view
         view.contentDescription = label
-        view.setOnClickListener { if(!sendIr(key.irVolume()))runOnWorker { controller?.tapKey(key) } }
+        val feel=PressFeedback(view)
+        view.isHapticFeedbackEnabled=prefs.getBoolean("haptic",true)
+        view.setOnClickListener {
+            if(uiState !is ConnectionState.Connected)return@setOnClickListener
+            view.pulse(if(key.irVolume()==null)Pulse.PRESS else Pulse.LIGHT)
+            if(!sendIr(key.irVolume()))runOnWorker { controller?.tapKey(key) }
+        }
         view.setOnTouchListener { v, event ->
             when (event.actionMasked) {
                 MotionEvent.ACTION_DOWN -> {
@@ -1175,20 +1257,23 @@ class RemoteActivity:LocalizedActivity() {
                         return@setOnTouchListener false
                     }
                     v.isPressed = true
-                    v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
-                    onKeyTouchDown(v, key, label)
+                    presses[key]=feel
+                    feel.start(key.irVolume()==null,key==RemoteKey.HOME)
+                    onKeyTouchDown(key)
                     true
                 }
 
                 MotionEvent.ACTION_MOVE -> {
                     if (key in uiPressedKeys && !isPointInsideView(v, event.x, event.y)) {
                         v.isPressed = false
+                        presses.remove(key)?.finish(true)
                         onKeyTouchUp(key)
                     }
                     true
                 }
 
-                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL, MotionEvent.ACTION_POINTER_DOWN -> {
+                    presses.remove(key)?.finish(event.actionMasked!=MotionEvent.ACTION_UP)
                     v.isPressed = false
                     onKeyTouchUp(key)
                     true
@@ -1199,7 +1284,7 @@ class RemoteActivity:LocalizedActivity() {
         }
     }
 
-    private fun onKeyTouchDown(view: View, key: RemoteKey, label: String) {
+    private fun onKeyTouchDown(key:RemoteKey) {
         if (!uiPressedKeys.add(key)) {
             return
         }
@@ -1207,19 +1292,9 @@ class RemoteActivity:LocalizedActivity() {
         if(!holdIr(key))runOnWorker {
             activeController.pressKey(key)
         }
-
-        val longPressCallback = Runnable {
-            if (key in uiPressedKeys && uiState is ConnectionState.Connected) {
-                view.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
-            }
-        }
-        longPressRunnables.remove(key)?.let { mainHandler.removeCallbacks(it) }
-        longPressRunnables[key] = longPressCallback
-        mainHandler.postDelayed(longPressCallback, LONG_PRESS_FEEDBACK_MS)
     }
 
     private fun onKeyTouchUp(key: RemoteKey) {
-        longPressRunnables.remove(key)?.let { mainHandler.removeCallbacks(it) }
         if (uiPressedKeys.remove(key)) {
             irHeld.remove(key)?.let { mainHandler.removeCallbacks(it);return }
             val activeController = controller
@@ -1255,48 +1330,12 @@ class RemoteActivity:LocalizedActivity() {
     private fun cancelAllLongPressCallbacks() {
         irHeld.values.forEach{mainHandler.removeCallbacks(it)}
         irHeld.clear()
-        for (runnable in longPressRunnables.values) {
-            mainHandler.removeCallbacks(runnable)
-        }
-        longPressRunnables.clear()
+        presses.values.forEach { it.finish(true) }
+        presses.clear()
     }
 
     private fun isPointInsideView(view: View, x: Float, y: Float): Boolean {
         return x >= 0f && y >= 0f && x <= view.width.toFloat() && y <= view.height.toFloat()
-    }
-
-    @Suppress("DEPRECATION")
-    private fun configureSystemBars() {
-        window.decorView.setBackgroundColor(COLOR_BG)
-        window.statusBarColor = COLOR_BG
-        window.navigationBarColor = COLOR_BG
-    }
-
-    private fun applySafeInsets(view: View, horizontalDp: Int, topDp: Int, bottomDp: Int) {
-        val h = dp(horizontalDp)
-        val t = dp(topDp)
-        val b = dp(bottomDp)
-        view.setPadding(h, t, h, b)
-        view.setOnApplyWindowInsetsListener { v, insets ->
-            val leftInset: Int
-            val topInset: Int
-            val rightInset: Int
-            val bottomInset: Int
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                val bars = insets.getInsets(WindowInsets.Type.systemBars())
-                leftInset = bars.left
-                topInset = bars.top
-                rightInset = bars.right
-                bottomInset = bars.bottom
-            } else {
-                leftInset = insets.systemWindowInsetLeft
-                topInset = insets.systemWindowInsetTop
-                rightInset = insets.systemWindowInsetRight
-                bottomInset = insets.systemWindowInsetBottom
-            }
-            v.setPadding(h + leftInset, t + (if(compact)topInset else maxOf(dp(48),topInset)), h + rightInset, b + bottomInset)
-            insets
-        }
     }
 
     private fun textView(text: String, sp: Float, color: Int, bold: Boolean) = TextView(this).apply {
@@ -1338,7 +1377,6 @@ class RemoteActivity:LocalizedActivity() {
         }
 
         private const val PIN_LENGTH = 4
-        private const val LONG_PRESS_FEEDBACK_MS = 450L
 
         private const val COLOR_BG = 0xFF000000.toInt()
         private const val COLOR_SURFACE = 0xFF141414.toInt()

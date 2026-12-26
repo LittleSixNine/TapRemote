@@ -20,7 +20,17 @@
 
 Swipe to browse and tap to select, or use the ring to navigate and press the center to confirm. Switch modes in the top right. TapRemote remembers your choice.
 
+On the phone, when the timeline is adjustable, slide around the outer ring to preview a new position. Turn clockwise to go forward or counterclockwise to go back. Each turn moves 60 seconds by default. Lift to seek or slide into the center to cancel.
+
 Customize the skip intervals below the touchpad. When the TV reports position and duration, drag the timeline above the controls to preview a time and release to seek. The player reports the actual position.
+
+Swipe up to open the app drawer. Hold a shortcut to pin or reorder up to three actions. The defaults are Timer, Night and Touch lock. Hold the lock for one second to unlock. In Settings, choose how much playback information to show, rearrange the bottom buttons and adjust their size. Try the dial and button feedback locally. Set each turn to 30, 60 or 120 seconds and adjust how far to move before turning starts.
+
+On first use, the timer offers a permissions check when settings need attention. Tap a row to request access or open system settings. Returning refreshes the status. Continue to skip, or revisit **Timer permissions** when setting a timer or viewing a countdown. Notifications and battery optimization changes are optional. Some phones require a manual check of auto-start settings.
+
+The sleep timer sends sleep or pause to the selected Apple TV after 1–180 minutes. Tap the countdown to edit it. Enable exact alarms for accurate timing and notifications to add 15 minutes or cancel from the lock screen. Keep the phone on the same network. Changing TVs or restarting the phone cancels the timer. A delay beyond one minute cancels the action. Display power depends on the TV and HDMI-CEC.
+
+With optional AirPlay pairing, tap the title, artwork or elapsed time to open playback details. The player determines what is available. If seeking is enabled, slide upward while dragging for finer control, turn the dial and confirm, or enter a time. Bookmarks last for this playback session. For a confirmed jump of at least 30 seconds, Undo is available for six seconds when the item can be identified. Check capabilities under Settings → Playback. Try the button and dial feedback under Controls without sending commands.
 
 ## Screenshots
 

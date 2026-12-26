@@ -18,7 +18,7 @@ open class CompanionLink(private val store: PairStore) : AppleTvTransport {
     @Volatile var playback: ((Boolean?) -> Unit)? = null
     @Volatile var lastPlayback:Boolean?=null
         private set
-    @Volatile internal var mediaStatus:((Boolean,PlayState)->Unit)?=null
+    @Volatile internal var mediaStatus:((Boolean,MediaCapabilities?)->Unit)?=null
     @Volatile internal var sleepStatus:((Boolean)->Unit)?=null
     private fun reportPower(status:SystemStatus?) {
         if(status!=null && status!=SystemStatus.UNKNOWN)sleepStatus?.invoke(status==SystemStatus.ASLEEP)
@@ -29,7 +29,7 @@ open class CompanionLink(private val store: PairStore) : AppleTvTransport {
         reportPower(link.fetchAttentionState())
         check(link.state.value==com.jrs8205.appletvremote.protocol.companion.ConnectionState.Ready)
     }
-    @Volatile private var capability=PlayState.UNKNOWN
+    @Volatile private var capability:MediaCapabilities?=null
     private var monitor:Job?=null
     private var allowSetup = true
     fun allowPairing(value:Boolean) { allowSetup=value }
@@ -38,7 +38,7 @@ open class CompanionLink(private val store: PairStore) : AppleTvTransport {
     private var target: AppleTvEndpoint? = null
     private var channel: CompanionConnection? = null
     private var attempt: PairingSession? = null
-    private var client: CompanionClient? = null
+    @Volatile private var client: CompanionClient? = null
     private var listener: ((DisconnectReason) -> Unit)? = null
 
     override fun setDisconnectListener(listener: ((DisconnectReason) -> Unit)?) {
@@ -51,16 +51,17 @@ open class CompanionLink(private val store: PairStore) : AppleTvTransport {
         client = link
         events = CoroutineScope(Dispatchers.IO).launch(start=CoroutineStart.UNDISPATCHED) {
             link.events.collect { event ->
+                if(client!==link)return@collect
                 when(event) {
                     is CompanionEvent.SystemStatusChanged -> if(client===link)reportPower(event.status)
                     is CompanionEvent.MediaCapabilitiesChanged -> {
                         lastPlayback=when(event.capabilities.playState) {
-                        PlayState.PLAYING -> true
-                        PlayState.PAUSED, PlayState.INACTIVE -> false
-                        PlayState.UNKNOWN -> null
+                            PlayState.PLAYING -> true
+                            PlayState.PAUSED, PlayState.INACTIVE -> false
+                            PlayState.UNKNOWN -> null
                         }
                         if(client===link){
-                            capability=event.capabilities.playState
+                            capability=event.capabilities
                             playback?.invoke(lastPlayback)
                             mediaStatus?.invoke(true,capability)
                         }
@@ -74,8 +75,11 @@ open class CompanionLink(private val store: PairStore) : AppleTvTransport {
         runBlocking { link.ensureConnected() }
         monitor=CoroutineScope(Dispatchers.IO).launch(start=CoroutineStart.UNDISPATCHED){
             link.state.collect { state ->
-                if(client===link)mediaStatus?.invoke(
-                    state==com.jrs8205.appletvremote.protocol.companion.ConnectionState.Ready,capability)
+                if(client===link){
+                    val ready=state==com.jrs8205.appletvremote.protocol.companion.ConnectionState.Ready
+                    if(!ready){capability=null;lastPlayback=null}
+                    mediaStatus?.invoke(ready,capability)
+                }
             }
         }
         return TransportConnectOutcome.Connected(UUID.randomUUID().toString())
@@ -158,21 +162,38 @@ open class CompanionLink(private val store: PairStore) : AppleTvTransport {
         active().touch(step, x, y)
     }
     fun play(start:Boolean) = runBlocking { active().media(if(start) MediaCommand.PLAY else MediaCommand.PAUSE) }
+    internal fun changeItem(next:Boolean)=runBlocking {
+        active().media(if(next)MediaCommand.NEXT else MediaCommand.PREVIOUS)
+    }
     fun skip(seconds: Double) = runBlocking { active().skip(seconds) }
+    // Check again after the network round trip. The user may have cancelled
+    // or selected a different TV while the app was verifying its connection.
+    internal fun timedCommand(pause:Boolean,claim:()->Boolean):Boolean = runBlocking {
+        val link=active()
+        val status=link.fetchAttentionState()
+        if(status==SystemStatus.ASLEEP || !claim())return@runBlocking false
+        if(pause)link.media(MediaCommand.PAUSE) else {
+            link.pressButton(HidButton.SLEEP)
+            reportPower(SystemStatus.ASLEEP)
+        }
+        true
+    }
     fun sleepTv() = runBlocking { active().pressButton(HidButton.SLEEP);reportPower(SystemStatus.ASLEEP) }
     fun wakeTv() = runBlocking { active().pressButton(HidButton.WAKE) }
     fun mute() = runBlocking { active().pressButton(HidButton.MUTE) }
 
     override fun disconnect() {
+        val previous=client
+        client=null
         monitor?.cancel();monitor=null
-        capability=PlayState.UNKNOWN
+        capability=null
         mediaStatus?.invoke(false,capability)
         events?.cancel();events=null;lastPlayback=null
         attempt = null
         target = null
         runBlocking {
             try { channel?.close() } catch (_: Exception) {} finally { channel = null }
-            try { client?.disconnect() } catch (_: Exception) {} finally { client = null }
+            try { previous?.disconnect() } catch (_: Exception) {}
         }
     }
 }

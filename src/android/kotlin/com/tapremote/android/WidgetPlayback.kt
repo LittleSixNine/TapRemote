@@ -5,6 +5,7 @@ import android.os.SystemClock
 import android.os.Handler
 import android.os.Looper
 import com.jrs8205.appletvremote.protocol.companion.PlayState
+import com.jrs8205.appletvremote.protocol.companion.MediaCapabilities
 import kotlin.concurrent.thread
 import java.util.concurrent.CompletableFuture
 
@@ -22,9 +23,23 @@ internal object WidgetPlayback {
     private var ready=false
     private val observers=mutableSetOf<()->Unit>()
     private val remoteObservers=mutableSetOf<()->Unit>()
+    @Volatile private var published:PlaybackCapabilities?=null
+    fun itemGuard(tv:AppleTvEndpoint,item:NowPlaying,next:Boolean):()->Boolean{
+        val caps=capabilities(tv)
+        val valid=caps.item?.sameItem(item)==true && caps.canChange(next)
+        return {
+            val current=published
+            valid && current?.item?.sameItem(item)==true && current.canChange(next) &&
+                TelevisionList(app).selected().matchesTv(tv)
+        }
+    }
     private fun notifyStatus(){
+        published=target?.let(::capabilities)
         observers.toList().forEach { it() }
         remoteObservers.toList().forEach { it() }
+    }
+    fun iconLoaded(id:String){
+        main.post { if(media?.appId==id)notifyStatus() }
     }
     fun observe(dialog:android.app.Dialog,refresh:()->Unit){
         observers.add(refresh)
@@ -42,11 +57,19 @@ internal object WidgetPlayback {
         }
         return ctx.getString(if(media?.title.isNullOrBlank())R.string.detail_partial else R.string.detail_live)
     }
+    private var flags:MediaCapabilities?=null
+    private var seekStatus=Availability.UNKNOWN
+    fun capabilities(tv:AppleTvEndpoint):PlaybackCapabilities {
+        val live=target.matchesTv(tv) && online && !sleeping
+        return PlaybackCapabilities(current(tv),live,if(live)flags else null,seekStatus)
+    }
     private var state=PlayState.UNKNOWN
     private var media:NowPlaying?=null
     private val hold=PlaybackHold()
     private var sleeping=false
-    private val expire=Runnable { RemoteWidget.refresh(app) }
+    private val expire=Runnable { RemoteWidget.refresh(app);notifyStatus() }
+    fun frozen(tv:AppleTvEndpoint):NowPlaying? =
+        if(target.matchesTv(tv) && !sleeping)hold.read(tv,SystemClock.elapsedRealtime()) else null
     // Handler delays exclude deep sleep. Re-arm from elapsed time on each host refresh.
     private fun scheduleExpiry(){
         main.removeCallbacks(expire)
@@ -82,15 +105,15 @@ internal object WidgetPlayback {
         (established && RemoteRuntime.mediaOwner && ctx.options.getBoolean("media",false))
 
     fun current(tv:AppleTvEndpoint):NowPlaying? =
-        if(target?.name==tv.name && target?.host==tv.host && ready)media else null
+        if(target.matchesTv(tv) && ready)media else null
 
     fun seek(tv:AppleTvEndpoint,opened:NowPlaying,targetSeconds:Double,done:(Boolean)->Unit){
         val channel=session?:run{done(false);return}
         val selected=TelevisionList(app).selected()
-        if(selected?.name!=tv.name || selected.host!=tv.host ||
+        if(!selected.matchesTv(tv) || !capabilities(tv).canSeek ||
             current(tv)?.sameItem(opened)!=true){done(false);return}
-        val result=CompletableFuture<Boolean>()
-        activeSeek?.cancel(false)
+        val result=SeekResult()
+        if(activeSeek!=null){done(false);return}
         activeSeek=result
         val timeout=Runnable { result.complete(false) }
         main.postDelayed(timeout,5500)
@@ -99,14 +122,25 @@ internal object WidgetPlayback {
                 main.removeCallbacks(timeout)
                 if(activeSeek===result){
                     activeSeek=null
-                    done(success==true && session===channel)
+                    val same=session===channel && online && current(tv)?.sameItem(opened)==true &&
+                        TelevisionList(app).selected().matchesTv(tv)
+                    if(same){
+                        seekStatus=when {
+                            result.unsupported->Availability.UNSUPPORTED
+                            success==true->Availability.AVAILABLE
+                            else->Availability.UNKNOWN
+                        }
+                        notifyStatus()
+                    }
+                    done(success==true && same)
                 }
             }
         }
         RemoteRuntime.worker.execute {
             try {
                 if(result.isDone)return@execute
-                check(TelevisionList(app).selected()==selected)
+                val latest=published
+                check(TelevisionList(app).selected()==selected && latest?.item?.sameItem(opened)==true && latest.canSeek)
                 channel.seek(opened,targetSeconds,result)
             }catch(_:Exception){result.complete(false)}
         }
@@ -151,7 +185,7 @@ internal object WidgetPlayback {
         main.removeCallbacks(reconnect)
         main.removeCallbacks(stable)
         session?.close();session=null;retry.reset();media=null
-        ready=false;failure=null
+        ready=false;failure=null;seekStatus=Availability.UNKNOWN
         notifyStatus()
     }
     fun bind(link:CompanionTransport,tv:AppleTvEndpoint){
@@ -159,7 +193,7 @@ internal object WidgetPlayback {
         main.post {
             val same=target.matchesTv(tv)
             if(same && media!=null)freeze()
-            owner=token;app=link.app;target=tv;online=false;established=false;state=PlayState.UNKNOWN
+            flags=null;owner=token;app=link.app;target=tv;online=false;established=false;state=PlayState.UNKNOWN
             sleeping=false
             reset(preserve=same)
             RemoteWidget.refresh(link.app)
@@ -168,7 +202,7 @@ internal object WidgetPlayback {
             main.post {
                 if(token!==owner || sleeping==asleep)return@post
                 sleeping=asleep
-                if(asleep){state=PlayState.INACTIVE;reset()}
+                if(asleep){state=PlayState.INACTIVE;flags=null;reset()}
                 RemoteWidget.refresh(link.app)
             }
         }
@@ -177,7 +211,9 @@ internal object WidgetPlayback {
                 if(token!==owner)return@post
                 online=connected
                 if(connected)established=true
-                state=if(connected)capability else PlayState.UNKNOWN
+                else { activeSeek?.complete(false);seekStatus=Availability.UNKNOWN }
+                flags=if(connected)capability else null
+                state=flags?.playState?:PlayState.UNKNOWN
                 if(established && !sleeping)RemoteRuntime.connectionChanged?.invoke(tv,connected)
                 if(!available(link.app)){
                     if(established && media!=null)freeze()
@@ -226,6 +262,10 @@ internal object WidgetPlayback {
                                 if(session===channel){
                                     // Initial client announcements can precede the first player.
                                     if(item!=null || media!=null)forgetHold()
+                                    if(media?.let{item==null || !it.sameItem(item)}==true){
+                                        seekStatus=Availability.UNKNOWN
+                                        flags=null
+                                    }
                                     media=item
                                     notifyStatus()
                                     RemoteWidget.refresh(ctx)
@@ -238,7 +278,7 @@ internal object WidgetPlayback {
                 main.post {
                     if(session!==channel)return@post
                     activeSeek?.complete(false)
-                    session=null;ready=false
+                    session=null;ready=false;seekStatus=Availability.UNKNOWN;freeze();media=null
                     main.removeCallbacks(stable)
                     val cause=channel.backgroundError?:error
                     val delay=retry.failed(cause)

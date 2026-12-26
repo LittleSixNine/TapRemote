@@ -23,6 +23,7 @@ class ManualOrderActivity:LocalizedActivity(){
     }
     override fun onCreate(state:Bundle?){
         super.onCreate(state)
+        window.drawDarkPage()
         val tv=intent.getStringExtra("tv").orEmpty()
         val apps=intent.getStringArrayExtra("ids").orEmpty().zip(intent.getStringArrayExtra("names").orEmpty())
         if(tv.isBlank() || apps.isEmpty()){finish();return}
@@ -43,10 +44,7 @@ class ManualOrderActivity:LocalizedActivity(){
         val root=LinearLayout(this).apply{
             orientation=LinearLayout.VERTICAL
             setBackgroundColor(Color.BLACK)
-            setOnApplyWindowInsetsListener{v,b->
-                v.setPadding(px(14)+b.systemWindowInsetLeft,px(8)+b.systemWindowInsetTop,
-                    px(14)+b.systemWindowInsetRight,px(12)+b.systemWindowInsetBottom);b
-            }
+            padForSystemBars(px(14),px(8),px(12))
         }
         val muted=0xffacacb2.toInt()
         val accent=0xffecd8b0.toInt()

@@ -78,17 +78,17 @@ internal class AppShelf(ctx:Context):HorizontalScrollView(ctx){
     }
 
     fun fit(w:Int,h:Int):Int{
-        val room=(h-context.px(108)-paddingTop).coerceAtLeast(0)
-        val count=((room+gap)/(context.px(46)+gap)).coerceIn(1,3)
+        val room=(h-paddingTop).coerceAtLeast(0)
+        val count=((room+gap)/(context.px(46)+gap)).coerceIn(1,2)
         val width=minOf((((w+gap)/3.42f).toInt()-gap).coerceIn(context.px(76),context.px(132)),
-            ((room-(count-1)*gap)/count*5/3).coerceAtLeast(context.px(76)))
+            ((room-(count-1)*gap)/count*5/3).coerceAtLeast(context.px(40)))
         if(rows!=count || width!=tileWidth){
             cancelMove()
             rows=count
             tileWidth=width.coerceAtLeast(1)
             if(entries.isNotEmpty() && childCount>0) post{if(visibility==VISIBLE && entries.isNotEmpty())populate()}
         }
-        return minOf(h.coerceAtLeast(0)*3/5,paddingTop+count*(tileWidth*3/5+gap)-gap)
+        return minOf(h.coerceAtLeast(0),paddingTop+count*(tileWidth*3/5+gap)-gap)
     }
 
     fun show(items:List<Pair<String,String>>,tv:String,onLaunch:(String)->Unit){

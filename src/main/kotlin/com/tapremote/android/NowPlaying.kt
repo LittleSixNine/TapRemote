@@ -11,7 +11,9 @@ internal data class NowPlaying(
     val title:String="", val source:String="", val art:ByteArray?=null,
     val duration:Double?=null, val elapsed:Double?=null, val playing:Boolean?=null,
     val speed:Double=1.0, val anchor:Long=System.nanoTime(),
-    val artist:String="", val album:String="", val appId:String="", val itemId:String=""
+    val artist:String="", val album:String="", val appId:String="", val itemId:String="",
+    val commands:Map<Int,Boolean> = emptyMap(), val music:Boolean=false,
+    val rateKnown:Boolean=false, val mediaTypeKnown:Boolean=false, val identity:Any?=null
 ) {
     val hasDetails get()=title.isNotBlank() || artist.isNotBlank() || album.isNotBlank() ||
         art!=null || duration!=null || elapsed!=null
@@ -20,7 +22,7 @@ internal data class NowPlaying(
         if(art==null && provider.isNotBlank())provider else album.ifBlank { artist.ifBlank { provider } }
     }
 
-    fun sameItem(other:NowPlaying)=appId==other.appId && itemId==other.itemId &&
+    fun sameItem(other:NowPlaying)=identity===other.identity && appId==other.appId && itemId==other.itemId &&
         title==other.title && duration==other.duration
 
     fun secondary(expanded:Boolean):String {
@@ -178,6 +180,8 @@ private class Fields(bytes:ByteArray) {
 internal class MediaUpdates(private val send:(ByteArray)->Unit,private val publish:(NowPlaying?)->Unit) {
     private class Player {
         var value:NowPlaying?=null
+        var commands:Map<Int,Boolean> = emptyMap()
+        var identity=Any()
         var item:String?=null
         var artworkId:String?=null
         var requested=false
@@ -185,23 +189,37 @@ internal class MediaUpdates(private val send:(ByteArray)->Unit,private val publi
         var path:ByteArray?=null
         var queue:List<Fields> = emptyList()
         fun clearItem(){
-            item=null;value=null;artworkId=null;requested=false
+            identity=Any();commands=emptyMap();item=null;value=null;artworkId=null;requested=false
         }
     }
-    private class ArtworkRequest(val owner:Player,val item:String?,val artworkId:String?,val location:Int)
+    private class ArtworkRequest(val owner:Player,val identity:Any,val item:String?,val artworkId:String?,val location:Int)
+    private val defaults=linkedMapOf<String,Map<Int,Boolean>>()
+    private fun commands(body:Fields)=body.entries(1).mapNotNull { entry->
+        val code=entry.int(1)?:return@mapNotNull null
+        val enabled=entry.int(2)?:return@mapNotNull null
+        code to (enabled!=0)
+    }.toMap()
     private val choices=linkedMapOf<String,String>()
     private val names=linkedMapOf<String,String>()
     private val requests=linkedMapOf<String,ArtworkRequest>()
     private val defaultPlayer="MediaRemote-DefaultPlayer"
     private val players=linkedMapOf<Pair<String,String>,Player>()
-    private class Seek(val token:String,val item:NowPlaying,val target:Double,val result:CompletableFuture<Boolean>)
+    private class Seek(val token:String,val item:NowPlaying,val target:Double,val result:CompletableFuture<Boolean>){
+        val origin=checkNotNull(item.position())
+        fun matches(reported:Double):Boolean {
+            // An unchanged paused position cannot confirm a one-second jog.
+            val distance=abs(origin-target)
+            val tolerance=if(item.playing==false)minOf(.5,distance*.5) else minOf(3.0,distance*.5)
+            return abs(reported-target)<=tolerance
+        }
+    }
     private val pending=java.util.concurrent.atomic.AtomicReference<Seek?>()
     @Volatile private var latest:NowPlaying?=null
 
     // MRP SeekToPlaybackPosition uses seconds from the start, including when paused.
     fun seek(item:NowPlaying,seconds:Double,result:CompletableFuture<Boolean> = CompletableFuture()):CompletableFuture<Boolean>{
         val current=checkNotNull(latest)
-        require(current.sameItem(item) && current.position()!=null && seconds in 0.0..checkNotNull(current.duration))
+        require(current.sameItem(item) && current.commands[MediaAction.SEEK.code]!=false && current.position()!=null && seconds in 0.0..checkNotNull(current.duration))
         val request=Seek(id(),current,seconds,result)
         if(result.isDone)return result
         pending.getAndSet(request)?.result?.complete(false)
@@ -270,12 +288,13 @@ internal class MediaUpdates(private val send:(ByteArray)->Unit,private val publi
         val p=active()
         val value=p?.value
         val app=client.orEmpty()
-        val current=value?.copy(source=names[app]?:value.source,appId=app,itemId=p.item.orEmpty())
+        val current=value?.copy(source=names[app]?:value.source,appId=app,itemId=p.item.orEmpty(),
+            identity=p.identity,commands=defaults[app].orEmpty()+p.commands)
         latest=current
         publish(current)
         pending.get()?.let { request->
             if(current==null || !current.sameItem(request.item))request.result.complete(false)
-            else if(positionReported && current.elapsed!=null && abs(current.elapsed-request.target)<=3.0)
+            else if(positionReported && current.elapsed!=null && request.matches(current.elapsed))
                 request.result.complete(true)
         }
         if(p==null || value==null)return
@@ -283,7 +302,7 @@ internal class MediaUpdates(private val send:(ByteArray)->Unit,private val publi
         p.requested=true
         val token=id()
         if(requests.size>=8)requests.remove(requests.keys.first())
-        requests[token]=ArtworkRequest(p,p.item,p.artworkId,p.location)
+        requests[token]=ArtworkRequest(p,p.identity,p.item,p.artworkId,p.location)
         val fields=mutableListOf<Pair<Int,Any>>(1 to p.location,2 to 1,3 to 1,
             4 to -1.0,5 to 600.0,11 to token,13 to 1)
         p.path?.let{fields.add(14 to it)}
@@ -292,7 +311,7 @@ internal class MediaUpdates(private val send:(ByteArray)->Unit,private val publi
 
     private fun artworkReply(request:ArtworkRequest,queue:Fields?){
         val p=request.owner
-        if(p.item!=request.item || p.artworkId!=request.artworkId || p.location!=request.location)return
+        if(p.identity!==request.identity || p.item!=request.item || p.artworkId!=request.artworkId || p.location!=request.location)return
         val items=queue?.entries(2)?.toList()?:return
         val reply=items.firstOrNull{request.item!=null && it.text(1)==request.item}
             ?:items.getOrNull(request.location)?:items.singleOrNull()?:return
@@ -318,6 +337,7 @@ internal class MediaUpdates(private val send:(ByteArray)->Unit,private val publi
                 val result=reply.nested(6)
                 if((reply.int(1)?:0)!=0 || (reply.int(2)?:0)!=0 || (result?.int(2)?:0)!=0 ||
                     result?.entries(3)?.any{(it.int(1)?:0)!=0}==true){
+                    if(reply.int(1)==10 || result?.int(2)==10)(request.result as? SeekResult)?.unsupported=true
                     request.result.complete(false)
                 }
                 // A successful acknowledgement alone does not establish the new position.
@@ -350,7 +370,7 @@ internal class MediaUpdates(private val send:(ByteArray)->Unit,private val publi
             53->{
                 val app=msg.nested(57)?.nested(1)?.text(2)?:return
                 players.keys.removeAll{it.first==app}
-                choices.remove(app);names.remove(app)
+                choices.remove(app);names.remove(app);defaults.remove(app)
                 if(client==app){client=null;selected=false;emit()}
                 return
             }
@@ -364,6 +384,14 @@ internal class MediaUpdates(private val send:(ByteArray)->Unit,private val publi
                 return
             }
             55->{if(remember(msg.nested(59)?.nested(1))==client)emit();return}
+            72->{
+                val body=msg.nested(75)?:return
+                val app=remember(body.nested(9)?.nested(2))?:client?:return
+                defaults[app]=body.nested(2)?.let(::commands).orEmpty()
+                if(defaults.size>32)defaults.remove(defaults.keys.first())
+                if(app==client)emit()
+                return
+            }
             4,56,57->Unit
             else->return
         }
@@ -405,7 +433,7 @@ internal class MediaUpdates(private val send:(ByteArray)->Unit,private val publi
         val meta=item?.nested(2)
         val legacy=state?.nested(1)
         val title=meta?.text(1)?.takeIf{it.isNotBlank()}?:legacy?.text(9)?.takeIf{it.isNotBlank()}
-        if((current!=null && itemId!=null && p.item!=itemId) ||
+        if((current!=null && itemId!=p.item) ||
             (itemId==null && title!=null && p.value?.title?.takeIf{it.isNotEmpty()}?.let{it!=title}==true)){
             p.clearItem()
         }
@@ -416,6 +444,7 @@ internal class MediaUpdates(private val send:(ByteArray)->Unit,private val publi
         if(state?.int(6)==3 || (queue!=null && current==null && legacy==null)){
             p.clearItem();p.queue=emptyList()
         }else{
+            state?.nested(2)?.let{p.commands=commands(it)}
             val artId=meta?.text(80)?.takeIf{it.isNotBlank()}
             if(artId!=null && artId!=p.artworkId){
                 p.artworkId=artId;p.requested=false;p.value=p.value?.copy(art=null)
@@ -428,6 +457,14 @@ internal class MediaUpdates(private val send:(ByteArray)->Unit,private val publi
             val elapsed=(meta?.number(35)?:legacy?.number(4))?.takeIf{it>=0}?.let{it+offset*speed}
             positionReported=elapsed!=null
             p.value=old.copy(title=title?:old.title,
+                music=when {
+                    meta?.int(64)==2->false
+                    meta?.int(65)!=null->meta.int(65)==1
+                    meta?.int(64)==1->!meta.text(7).isNullOrBlank() && !meta.text(6).isNullOrBlank()
+                    else->old.music
+                },
+                mediaTypeKnown=old.mediaTypeKnown || (meta?.int(64)?:0) in 1..2 || meta?.int(65)==1,
+                rateKnown=old.rateKnown || (rate!=null && rate>0 && rate<=16),
                 artist=meta?.text(7)?:legacy?.text(2)?:meta?.text(8)?:old.artist,
                 album=meta?.text(63)?:meta?.text(6)?:legacy?.text(1)?:old.album,
                 art=item?.cover()?:old.art,

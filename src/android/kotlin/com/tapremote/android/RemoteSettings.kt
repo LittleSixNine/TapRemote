@@ -1,7 +1,6 @@
 package com.tapremote.android
 
 import android.app.Activity
-import android.app.Dialog
 import android.app.AlertDialog
 import android.graphics.Color
 import android.graphics.Typeface
@@ -13,7 +12,7 @@ import android.widget.*
 
 internal class RemoteSettings(private val host:Activity, private val update:()->Unit) {
     private val pref=host.getSharedPreferences("remote",0)
-    private val dialog=Dialog(host,android.R.style.Theme_Material_NoActionBar)
+    private val dialog=host.darkPageDialog()
     private val column=vertical()
     private val secondary=0xff99999f.toInt()
     private var expanded:View?=null
@@ -171,6 +170,47 @@ internal class RemoteSettings(private val host:Activity, private val update:()->
         }
     }
 
+    private fun capabilityReport(tv:AppleTvEndpoint){
+        val report=AlertDialog.Builder(host,android.R.style.Theme_Material_Dialog_Alert)
+            .setTitle(R.string.capabilities).setMessage(" ").setPositiveButton(R.string.ok,null).show()
+        report.styleMediaPanel()
+        WidgetPlayback.observe(report){
+            val caps=WidgetPlayback.capabilities(tv)
+            val item=caps.item
+            val lines=mutableListOf(WidgetPlayback.status(host,tv.name),"")
+            fun line(label:Int,state:Availability){
+                val text=when(state){
+                    Availability.AVAILABLE->R.string.cap_yes
+                    Availability.TEMPORARY->R.string.cap_wait
+                    Availability.UNSUPPORTED->R.string.cap_no
+                    Availability.UNKNOWN->R.string.cap_unknown
+                }
+                lines.add(host.getString(label)+"  ·  "+host.getString(text))
+            }
+            fun field(label:Int,present:Boolean)=line(label,when{
+                present->Availability.AVAILABLE
+                item==null->Availability.TEMPORARY
+                else->Availability.UNKNOWN
+            })
+            field(R.string.item_title,!item?.title.isNullOrBlank())
+            field(R.string.item_art,item?.art!=null)
+            field(R.string.item_duration,item?.duration!=null)
+            field(R.string.item_position,item?.elapsed!=null)
+            field(R.string.media_format,item?.mediaTypeKnown==true)
+            field(R.string.item_rate,item?.rateKnown==true)
+            lines.add("")
+            line(R.string.playback,caps.status(MediaAction.PLAY))
+            line(R.string.pause,caps.status(MediaAction.PAUSE))
+            line(R.string.rewind,caps.status(MediaAction.BACK))
+            line(R.string.fast_forward,caps.status(MediaAction.FORWARD))
+            line(R.string.track_prev,caps.status(MediaAction.PREVIOUS))
+            line(R.string.track_next,caps.status(MediaAction.NEXT))
+            line(R.string.seek_position,caps.status(MediaAction.SEEK))
+            line(R.string.change_rate,caps.status(MediaAction.RATE))
+            report.setMessage(lines.joinToString("\n"))
+        }
+    }
+
     private fun LinearLayout.infrared(tv:String?){
         val hint=when{
             !IrDevice.available(host)->host.getString(R.string.no_ir)
@@ -194,11 +234,7 @@ internal class RemoteSettings(private val host:Activity, private val update:()->
     fun show(keyboard:()->Unit={},volume:()->Unit={},devices:()->Unit={},disconnect:()->Unit={},connected:Boolean=true,tvName:String?=null,manualOrder:()->Unit={}){
         val layout=vertical().apply {
             setBackgroundColor(Color.BLACK)
-            setOnApplyWindowInsetsListener { v,bars ->
-                v.setPadding(dp(20)+bars.systemWindowInsetLeft,maxOf(dp(46),bars.systemWindowInsetTop),
-                    dp(20)+bars.systemWindowInsetRight,bars.systemWindowInsetBottom)
-                bars
-            }
+            padForSystemBars(horizontal=dp(20),minTop=dp(46))
         }
         val header=LinearLayout(host).apply{gravity=Gravity.CENTER_VERTICAL}
         header.addView(RemoteIcon(host,"back",19f).apply{contentDescription=host.getString(R.string.back);setOnClickListener{dialog.dismiss()}},dp(48),dp(48))
@@ -211,11 +247,19 @@ internal class RemoteSettings(private val host:Activity, private val update:()->
                 host.chooseLanguage{dialog.dismiss()}
             }
         }
+        val preferences=Personalization(host,update)
+        group(host.getString(R.string.appearance)){
+            action(host.getString(R.string.main_display),preferences::display)
+            action(host.getString(R.string.button_layout),preferences::layout)
+            action(host.getString(R.string.edit_quick)){editShortcuts(host,update)}
+        }
         group(host.getString(R.string.controls)){
             choice(host.getString(R.string.navigation),"navigation",listOf(host.getString(R.string.swipe),host.getString(R.string.touch),host.getString(R.string.dpad)),0,
-                listOf(host.getString(R.string.swipe_description),host.getString(R.string.touch_description),host.getString(R.string.dpad_description)))
+                listOf(host.getString(R.string.swipe_description),host.getString(R.string.touch_description),host.getString(R.string.ring_hint)))
             choice(host.getString(R.string.sensitivity),"speed",listOf(host.getString(R.string.low),host.getString(R.string.medium),host.getString(R.string.high)),1)
-            toggle(host.getString(R.string.haptics),"haptic",null,true)
+            action(host.getString(R.string.dial_speed),preferences::dial)
+            action(host.getString(R.string.feedback_force),preferences::haptics)
+            toggle(host.getString(R.string.night_mode),"night",null)
             toggle(host.getString(R.string.keep_awake),"awake",null)
         }
         group(host.getString(R.string.volume)){
@@ -224,6 +268,9 @@ internal class RemoteSettings(private val host:Activity, private val update:()->
             infrared(tvName?:TelevisionList(host).selected()?.name)
         }
         group(host.getString(R.string.playback)){
+            if(connected && tvName!=null)row(host.getString(R.string.capabilities),null,null,chevron("right")){
+                TelevisionList(host).get(tvName)?.let(::capabilityReport)
+            }
             val steps=listOf(5,10,15,30)
             val durations=steps.map{host.getString(R.string.seconds, it)}
             choice(host.getString(R.string.forward_time),"next",durations,10,values=steps)
@@ -251,6 +298,10 @@ internal class RemoteSettings(private val host:Activity, private val update:()->
             toggle(host.getString(R.string.store_art),"storeArt",host.getString(R.string.art_description),true)
         }
         group(host.getString(R.string.shortcuts)){
+            if(connected && tvName!=null)action(host.getString(R.string.sleep_timer)){
+                val tv=TelevisionList(host).get(tvName)
+                if(tv!=null)showSleepTimer(host,tv,update)
+            }
             toggle(host.getString(R.string.media_controls),"media",host.getString(R.string.media_description))
             if(connected && tvName!=null){
                 val details=text("",13f,true)

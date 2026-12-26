@@ -1,7 +1,6 @@
 package com.tapremote.android
 
 import android.app.Activity
-import android.app.Dialog
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
 import android.text.InputFilter
@@ -20,7 +19,7 @@ import kotlin.concurrent.thread
 internal fun hasDetailsPairing(host:Activity,tv:AppleTvEndpoint)=
     host.getSharedPreferences("airplay",0).contains(tv.name)
 
-private fun Activity.detailsDialog()=Dialog(this,android.R.style.Theme_Material_NoActionBar).apply {
+private fun Activity.detailsDialog()=darkPageDialog().apply {
     setOwnerActivity(this@detailsDialog)
     window?.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
     val decor=this@detailsDialog.window.decorView

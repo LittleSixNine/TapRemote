@@ -20,7 +20,13 @@
 
 Usap untuk menelusuri judul dan ketuk untuk memilih, atau arahkan dengan cincin lalu tekan bagian tengah untuk mengonfirmasi. Ganti mode di kanan atas. TapRemote akan mengingat pilihan Anda.
 
+Saat posisi pemutaran dapat diatur di ponsel, geser jari mengikuti cincin luar untuk melihat posisi baru. Putar searah jarum jam untuk maju atau sebaliknya untuk mundur. Secara bawaan, satu putaran setara dengan 60 detik. Lepas untuk berpindah atau geser ke tengah untuk membatalkan.
+
+Geser ke atas dan tahan pintasan untuk mengatur hingga tiga pintasan. Timer dapat menidurkan Apple TV atau menjeda pemutaran. Tetap di jaringan yang sama dan izinkan alarm tepat waktu. Perpanjang atau batalkan lewat notifikasi. Sesuaikan tampilan, tombol, sensitivitas putaran, dan getaran di pengaturan.
+
 Atur interval lompat mundur dan maju pada tombol di bawah panel. Saat TV mengirim posisi dan durasi, bilah waktu muncul di atas. Seret untuk melihat waktu tujuan lalu lepaskan untuk berpindah. Posisi akhir mengikuti laporan pemutar.
+
+Setelah memasangkan AirPlay, ketuk judul atau waktu yang telah berlalu untuk melihat detail. Fitur tergantung pada pemutar. Geser ke atas untuk menyesuaikan, putar roda lalu konfirmasi, atau masukkan waktu. Markah hanya berlaku selama sesi ini. Untuk media yang dikenali, lompatan terkonfirmasi setidaknya 30 detik dapat diurungkan dalam enam detik. Periksa fitur dan coba getaran di pengaturan.
 
 ## Tangkapan layar
 

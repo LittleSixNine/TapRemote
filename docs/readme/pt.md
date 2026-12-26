@@ -20,7 +20,13 @@
 
 Deslize para procurar títulos e toque para selecionar. Você também pode navegar pelo anel e pressionar o centro para confirmar. Mude de modo no canto superior direito. O app guarda sua escolha.
 
+No celular, quando a barra de progresso permitir ajustes, deslize pelo anel externo para visualizar a nova posição. Gire no sentido horário para avançar ou no sentido contrário para voltar. Por padrão, cada volta equivale a 60 segundos. Solte para confirmar ou deslize até o centro para cancelar.
+
+Deslize para cima e segure um atalho para organizar até três. O temporizador coloca a Apple TV em repouso ou pausa a reprodução. Mantenha o celular na mesma rede e permita alarmes exatos. Use a notificação para estender ou cancelar o temporizador. Nos ajustes, personalize a tela, os botões, a sensibilidade do seletor e as vibrações.
+
 Personalize os intervalos de avanço e retrocesso abaixo do touchpad. Quando a TV informa a posição e a duração, surge uma barra no topo. Arraste para visualizar o tempo e solte para ir até ele. O reprodutor confirma a posição final.
+
+Após emparelhar o AirPlay, toque no título ou no tempo decorrido para abrir os detalhes. Os recursos dependem do reprodutor. Arraste para cima para ajustar, gire o disco e confirme ou insira o tempo. Os marcadores valem só para a sessão. Se o item for identificado, você tem seis segundos para desfazer um salto confirmado de pelo menos 30 segundos. Nos ajustes, consulte os recursos e teste a vibração.
 
 ## Capturas de tela
 

@@ -20,7 +20,13 @@
 
 Zum Blättern wischen und zum Auswählen tippen. Alternativ mit dem Ring navigieren und in der Mitte bestätigen. Oben rechts wechseln Sie den Modus. TapRemote merkt sich die Auswahl.
 
+Wenn sich die Zeitleiste auf dem Smartphone verschieben lässt, streiche am äußeren Ring entlang. Im Uhrzeigersinn spulst du vor, in Gegenrichtung zurück. Standardmäßig entspricht eine Runde 60 Sekunden. Lass los, um zur angezeigten Stelle zu springen, oder ziehe den Finger zum Abbrechen in die Mitte.
+
+Nach oben wischen und eine Aktion gedrückt halten, um bis zu drei anzuordnen. Der Timer versetzt Apple TV in den Ruhezustand oder pausiert die Wiedergabe. Im selben Netz bleiben und exakte Alarme erlauben. Über die Benachrichtigung lässt sich der Timer verlängern oder abbrechen. Anzeige, Tastenanordnung, Größe, Drehverhalten und Vibration lassen sich in den Einstellungen anpassen.
+
 Die Sprungweiten für Vor- und Rücklauf unter dem Touchpad sind einstellbar. Meldet der Fernseher Position und Dauer, erscheint oben eine Zeitleiste. Ziehen zeigt die Zielzeit, Loslassen springt dorthin. Maßgeblich ist die Rückmeldung des Players.
+
+Nach der AirPlay-Kopplung öffnen Titel oder verstrichene Zeit die Wiedergabedetails. Die Funktionen hängen vom Player ab. Für feinere Schritte beim Ziehen nach oben gleiten, das Rad drehen und bestätigen oder eine Zeit eingeben. Marken gelten nur für diese Sitzung. Bei einem erkannten Titel lassen sich bestätigte Sprünge ab 30 Sekunden sechs Sekunden lang rückgängig machen. In den Einstellungen kannst du Funktionen prüfen und die Haptik testen.
 
 ## Bildschirmfotos
 

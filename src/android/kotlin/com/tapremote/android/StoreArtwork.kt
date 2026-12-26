@@ -167,7 +167,10 @@ internal object StoreArtwork {
         attempts.put(key,now)
         val app=ctx.applicationContext
         // Re-read the selected TV and media when the icon arrives, even after a source switch.
-        loadIcons(app,mapOf(id to { _:Bitmap->RemoteWidget.refresh(app) }))
+        loadIcons(app,mapOf(id to { _:Bitmap->
+            RemoteWidget.refresh(app)
+            WidgetPlayback.iconLoaded(id)
+        }))
         return null
     }
 

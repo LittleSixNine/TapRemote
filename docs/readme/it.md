@@ -20,7 +20,13 @@
 
 Scorri per sfogliare i titoli e tocca per scegliere, oppure usa l’anello e premi al centro per confermare. Cambia modalità in alto a destra. TapRemote ricorda la scelta.
 
+Sul telefono, quando la barra di avanzamento è regolabile, scorri lungo l’anello esterno per vedere la nuova posizione. Ruota in senso orario per avanzare o antiorario per tornare indietro. Di default un giro vale 60 secondi. Rilascia per confermare o scorri al centro per annullare.
+
+Scorri verso l’alto e tieni premuta una scorciatoia per ordinarne fino a tre. Il timer mette Apple TV in standby o in pausa. Rimani sulla stessa rete e consenti le sveglie esatte. Dalla notifica puoi prolungare o annullare il timer. Nelle impostazioni puoi modificare la vista, i tasti, la sensibilità della ghiera e le vibrazioni.
+
 Puoi personalizzare gli intervalli dei salti avanti e indietro sotto il touchpad. Quando la TV comunica posizione e durata, in alto appare una barra. Trascina per vedere il tempo e rilascia per spostarti. Il lettore conferma la posizione effettiva.
+
+Dopo aver abbinato AirPlay, tocca il titolo o il tempo trascorso per vedere i dettagli. Le funzioni dipendono dal lettore. Trascina verso l’alto per regolare con precisione, ruota la rotella e conferma o inserisci un tempo. I segnalibri durano una sessione. Per i contenuti identificati puoi annullare entro sei secondi un salto confermato di almeno 30 secondi. Nelle impostazioni puoi verificare le funzioni e provare la vibrazione.
 
 ## Schermate
 

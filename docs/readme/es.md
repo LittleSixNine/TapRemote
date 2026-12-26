@@ -20,7 +20,13 @@
 
 Desliza el dedo para explorar y toca para seleccionar, o navega con el anillo y pulsa el centro para confirmar. Cambia de modo arriba a la derecha. TapRemote recuerda tu elección.
 
+En el teléfono, cuando puedas ajustar la barra de progreso, recorre el aro exterior para ver la nueva posición. Gira en sentido horario para avanzar y al contrario para retroceder. Por defecto, una vuelta equivale a 60 segundos. Suelta para saltar o desliza hacia el centro para cancelar.
+
+Desliza hacia arriba y mantén pulsado un atajo para organizar hasta tres. El temporizador pone el Apple TV en reposo o pausa la reproducción. Mantén el móvil en la misma red y permite las alarmas exactas. La notificación permite ampliar o cancelar el temporizador. En Ajustes puedes modificar la vista, los botones, la sensibilidad del dial y la vibración.
+
 Puedes ajustar los intervalos de retroceso y avance bajo el panel. Cuando el televisor comunica la posición y la duración, aparece una barra arriba. Arrastra para ver el tiempo y suelta para saltar. El reproductor confirma la posición final.
+
+Tras enlazar AirPlay, toca el título o el tiempo transcurrido para ver los detalles. Las funciones dependen del reproductor. Desliza hacia arriba al arrastrar para afinar, gira la rueda y confirma o introduce el tiempo. Los marcadores duran una sesión. Si se identifica el contenido y se confirma un salto de al menos 30 segundos, tienes seis segundos para deshacerlo. En Ajustes puedes consultar las funciones y probar la vibración.
 
 ## Capturas de pantalla
 

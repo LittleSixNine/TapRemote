@@ -122,6 +122,36 @@ internal class RemoteIcon(ctx:Context, kind:String, val sizeDp:Float):View(ctx) 
         ink.pathEffect=null
         when(kind) {
             "previous","next" -> skip(c)
+            "timer" -> {
+                c.drawCircle(0f,1f,8f,ink)
+                c.shape{moveTo(-3f,-10f);lineTo(3f,-10f);moveTo(0f,-10f);lineTo(0f,-7f)
+                    moveTo(0f,1f);lineTo(3f,-3f);moveTo(6f,-5f);lineTo(8f,-7f)}
+            }
+            "night" -> c.shape {
+                moveTo(9f,3f);cubicTo(-1f,6f,-6f,-3f,-3f,-9f)
+                cubicTo(-14f,-4f,-10f,10f,1f,9f);quadTo(6f,9f,9f,3f)
+            }
+            "lock" -> {
+                c.drawRoundRect(-7.5f,-1f,7.5f,10f,2.5f,2.5f,ink)
+                c.shape{moveTo(-4.5f,-1f);lineTo(-4.5f,-5f);cubicTo(-4.5f,-11f,4.5f,-11f,4.5f,-5f)
+                    lineTo(4.5f,-1f);moveTo(0f,3f);lineTo(0f,5.5f)}
+            }
+            "vibration" -> for(i in -2..2){
+                val h=9f-abs(i)*3.5f
+                c.drawLine(i*4.5f,-h,i*4.5f,h,ink)
+            }
+            "keyboard" -> {
+                c.drawRoundRect(-10f,-7f,10f,7f,2f,2f,ink)
+                for(y in listOf(-3f,.5f))for(i in -1..1)c.drawPoint(i*5f,y,ink)
+                c.drawLine(-4f,4f,4f,4f,ink)
+            }
+            "awake" -> {
+                c.drawRoundRect(-6f,-10f,6f,10f,2f,2f,ink)
+                c.drawLine(-3f,-1f,3f,-1f,ink);c.drawLine(0f,-4f,0f,2f,ink)
+                c.drawLine(-1f,7f,1f,7f,ink)
+            }
+            "dots" -> {ink.strokeWidth=3.3f;for(i in -1..1)c.drawPoint(i*6f,0f,ink)}
+            "grip" -> for(i in -1..1)c.drawLine(-7f,i*4f,7f,i*4f,ink)
             "power" -> {
                 c.drawArc(-9f,-8.3f,9f,9.7f,-55f,290f,false,ink)
                 c.drawLine(0f,-10.5f,0f,-.25f,ink)

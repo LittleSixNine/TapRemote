@@ -45,14 +45,14 @@ class RemoteWidget:AppWidgetProvider(){
     }
 }
 
-internal fun decodeCover(bytes:ByteArray?):Bitmap? {
+internal fun decodeCover(bytes:ByteArray?,maxSide:Int=320):Bitmap? {
     if(bytes==null)return null
     val opts=BitmapFactory.Options().apply { inJustDecodeBounds=true }
     BitmapFactory.decodeByteArray(bytes,0,bytes.size,opts)
     if(opts.outWidth !in 1..4096 || opts.outHeight !in 1..4096)return null
     opts.inJustDecodeBounds=false
     opts.inSampleSize=1
-    while(maxOf(opts.outWidth,opts.outHeight)/opts.inSampleSize>320)opts.inSampleSize*=2
+    while(maxOf(opts.outWidth,opts.outHeight)/opts.inSampleSize>maxSide)opts.inSampleSize*=2
     return BitmapFactory.decodeByteArray(bytes,0,bytes.size,opts)
 }
 

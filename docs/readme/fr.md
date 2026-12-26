@@ -20,7 +20,13 @@
 
 Balayez le pavé pour parcourir les titres et touchez-le pour valider. Avec l’anneau, appuyez au centre pour confirmer. Changez de mode en haut à droite. TapRemote mémorise votre choix.
 
+Sur le téléphone, quand la barre de lecture est réglable, suivez le cercle extérieur pour prévisualiser la position. Tournez dans le sens horaire pour avancer ou en sens inverse pour reculer. Par défaut, un tour correspond à 60 secondes. Relâchez pour valider ou glissez vers le centre pour annuler.
+
+Balayez vers le haut et maintenez un raccourci pour en organiser trois au maximum. La minuterie met l’Apple TV en veille ou en pause. Restez sur le même réseau et autorisez les alarmes exactes. La notification permet de prolonger ou d’annuler la minuterie. Les réglages permettent de modifier l’affichage, les boutons, la sensibilité de la molette et les vibrations.
+
 Réglez les intervalles de retour et d’avance sous le pavé. Si le téléviseur indique la position et la durée, une barre apparaît en haut. Faites glisser le curseur pour voir le temps visé, puis relâchez pour y accéder. La position finale dépend du lecteur.
+
+Après jumelage AirPlay, touchez le titre ou le temps écoulé pour afficher les détails. Les fonctions dépendent du lecteur. Glissez vers le haut pour affiner, tournez la molette puis validez ou saisissez un temps. Les repères restent limités à la session. Pour un titre identifié, vous avez six secondes pour annuler un saut confirmé d’au moins 30 secondes. Les réglages permettent de vérifier les fonctions et de tester les vibrations.
 
 ## Captures d’écran
 

@@ -65,10 +65,7 @@ class IrActivity:LocalizedActivity(){
         back=previous
         val root=column().apply{
             setBackgroundColor(Color.BLACK)
-            setOnApplyWindowInsetsListener{v,bars->
-                v.setPadding(px(16)+bars.systemWindowInsetLeft,px(10)+bars.systemWindowInsetTop,
-                    px(16)+bars.systemWindowInsetRight,px(8)+bars.systemWindowInsetBottom);bars
-            }
+            padForSystemBars(px(16),px(10),px(8))
         }
         val header=LinearLayout(this).apply{gravity=Gravity.CENTER_VERTICAL}
         header.addView(RemoteIcon(this,"back",19f).apply{
@@ -87,6 +84,7 @@ class IrActivity:LocalizedActivity(){
     override fun onBackPressed()=goBack()
     override fun onCreate(state:Bundle?){
         super.onCreate(state)
+        window.drawDarkPage()
         tv=(state?.getString("tv")?:intent.getStringExtra("tv"))?.takeIf{TelevisionList(this).saved(it)}
         exporting=state?.getString("export")
         if(android.os.Build.VERSION.SDK_INT>=33)

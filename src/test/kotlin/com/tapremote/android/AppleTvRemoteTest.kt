@@ -10,6 +10,9 @@ private val TEST_ENDPOINT = AppleTvEndpoint(
 fun main() {
     val tests: List<Pair<String, () -> Unit>> = listOf(
         "dialFinishIsStableAndDithered" to ::testDialFinish,
+        "buttonsAndDial" to ::testTouchMotion,
+        "seekUndoMarksAndFineDrag" to ::testSeekSession,
+        "playbackCapabilities" to ::testPlaybackCapabilities,
         "widgetAirPlayAndPlaybackFallback" to ::testWidgetPlayback,
         "rejectsKeyCommandsBeforeConnect" to ::testRejectsKeyCommandsBeforeConnect,
         "rejectsKeyCommandsAfterUnexpectedDisconnect" to ::testRejectsKeyCommandsAfterUnexpectedDisconnect,

@@ -19,7 +19,6 @@ import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
-import android.view.WindowInsets
 import android.view.WindowInsetsController
 import android.widget.FrameLayout
 import android.widget.LinearLayout
@@ -48,7 +47,7 @@ class MainActivity:LocalizedActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         nsdManager = getSystemService(NSD_SERVICE) as? NsdManager
-        configureSystemBars()
+        if(watch)configureWatchBars() else window.drawDarkPage()
         suppressAutoOpen = intent?.getBooleanExtra(EXTRA_CHOOSE, false) == true
 
         val restored=savedInstanceState?.getInt("step")
@@ -273,7 +272,7 @@ class MainActivity:LocalizedActivity() {
     }
 
     @Suppress("DEPRECATION")
-    private fun configureSystemBars() {
+    private fun configureWatchBars() {
         window.decorView.setBackgroundColor(COLOR_BG)
         window.statusBarColor = COLOR_BG
         window.navigationBarColor = COLOR_BG
@@ -340,7 +339,8 @@ class MainActivity:LocalizedActivity() {
             orientation = LinearLayout.VERTICAL
             setBackgroundColor(COLOR_BG)
         }
-        applySafeInsets(deviceRoot,16,if(compact) 4 else 14,if(compact) 4 else 8)
+        deviceRoot.padForSystemBars(dp(16),dp(if(compact)4 else 14),dp(if(compact)4 else 8),
+            minTop=if(compact)0 else dp(48))
         deviceHeader = LinearLayout(this).apply {
             setPadding(dp(4),0,dp(4),0)
             gravity=Gravity.CENTER
@@ -573,33 +573,6 @@ class MainActivity:LocalizedActivity() {
     }
 
     @Suppress("DEPRECATION")
-    private fun applySafeInsets(view: View, horizontalDp: Int, topDp: Int, bottomDp: Int) {
-        val h = dp(horizontalDp)
-        val t = dp(topDp)
-        val b = dp(bottomDp)
-        view.setPadding(h, t, h, b)
-        view.setOnApplyWindowInsetsListener { v, insets ->
-            val leftInset: Int
-            val topInset: Int
-            val rightInset: Int
-            val bottomInset: Int
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                val bars = insets.getInsets(WindowInsets.Type.systemBars())
-                leftInset = bars.left
-                topInset = bars.top
-                rightInset = bars.right
-                bottomInset = bars.bottom
-            } else {
-                leftInset = insets.systemWindowInsetLeft
-                topInset = insets.systemWindowInsetTop
-                rightInset = insets.systemWindowInsetRight
-                bottomInset = insets.systemWindowInsetBottom
-            }
-            v.setPadding(h + leftInset, t + (if(compact)topInset else maxOf(dp(48),topInset)), h + rightInset, b + bottomInset)
-            insets
-        }
-    }
-
     private fun borderedBox(fill: Int, stroke: Int, radiusPx: Int) = GradientDrawable().apply {
         setColor(fill)
         setStroke(dp(1), stroke)

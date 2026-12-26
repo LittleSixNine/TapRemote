@@ -54,11 +54,7 @@ internal class Welcome(private val host:Activity,step:Int,back:(()->Unit)?=null,
     init {
         orientation=VERTICAL
         setBackgroundColor(Color.BLACK)
-        setOnApplyWindowInsetsListener{v,b->
-            v.setPadding(dp(22)+b.systemWindowInsetLeft,dp(6)+b.systemWindowInsetTop,
-                dp(22)+b.systemWindowInsetRight,dp(14)+b.systemWindowInsetBottom)
-            b
-        }
+        padForSystemBars(dp(22),dp(6),dp(14))
         val header=LinearLayout(host).apply{gravity=Gravity.CENTER_VERTICAL}
         if(back!=null)header.addView(RemoteIcon(host,"back",19f).apply{
             contentDescription=host.getString(R.string.back)

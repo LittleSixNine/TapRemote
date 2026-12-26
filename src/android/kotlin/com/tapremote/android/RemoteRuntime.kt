@@ -15,6 +15,8 @@ internal class TelevisionList(private val context: Context) {
     fun saved(name:String) = paired.contains(name)
     fun remember(tv:AppleTvEndpoint, select:Boolean=true) {
         if(!saved(tv.name)) return
+        if(!context.watch && (select || context.options.getString("last",null)==tv.name))
+            SleepTimer.checkDevice(context,tv)
         val value=JSONObject().put("host",tv.host).put("port",tv.port).toString()
         records.edit().putString(tv.name,value).apply()
         if(select) context.options.edit().putString("last",tv.name).apply()
@@ -31,6 +33,7 @@ internal class TelevisionList(private val context: Context) {
     fun all() = records.all.keys.sorted().mapNotNull(::get)
     fun forget(name:String):Boolean {
         if(!DeviceKeys(context,true).forget(name) || !DeviceKeys(context).forget(name)) return false
+        if(!context.watch)SleepTimer.cancelDevice(context,name)
         records.edit().remove(name).apply()
         IrDevice.bind(context,name,null)
         context.options.edit().remove(AppOrder.legacyKey(name))
@@ -94,6 +97,22 @@ internal object RemoteRuntime {
         wire.allowPairing(false)
         val result=try { ctl.reconnect() } finally { wire.allowPairing(visible===ctl) }
         return (result as? ConnectionState.Disconnected)?.reason!=DisconnectReason.CONNECTION_LOST
+    }
+
+    // Runs on worker. A cold alarm may open a verified, short-lived session
+    // but must never displace an active remote, present a PIN or retry a command.
+    fun timed(context:Context,plan:SleepPlan,claim:()->Boolean):Boolean {
+        val ctl=current
+        if(ctl!=null && !ctl.endpoint.matchesTv(plan.tv))return false
+        if(ctl?.state is ConnectionState.Connected)
+            return checkNotNull(link).timedCommand(plan.pause,claim)
+        if(visible!=null || !TelevisionList(context).selected().matchesTv(plan.tv))return false
+        val channel=CompanionTransport(context)
+        channel.allowPairing(false)
+        return try {
+            if(channel.connect(plan.tv) !is TransportConnectOutcome.Connected)return false
+            channel.timedCommand(plan.pause,claim)
+        }finally{channel.disconnect()}
     }
 
     fun command(context:Context, tv:AppleTvEndpoint, action:String) {
